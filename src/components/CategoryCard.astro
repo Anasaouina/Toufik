@@ -1,0 +1,93 @@
+---
+import type { ServiceCategory } from '../data/services';
+import Icon from './Icon.astro';
+
+interface Props {
+  category: ServiceCategory;
+  index: number;
+}
+
+const { category, index } = Astro.props;
+const number = String(index + 1).padStart(2, '0');
+---
+
+<a class="category-card" href={`/services/#${category.id}`}>
+  <div class="category-card__top">
+    <span class="category-card__num" aria-hidden="true">{number}</span>
+    <h3>{category.title}</h3>
+  </div>
+  <p class="category-card__summary">{category.summary}</p>
+  <ul class="tag-list" role="list">
+    {category.services.map((service) => (
+      <li class="tag">{service.name}</li>
+    ))}
+  </ul>
+  <span class="category-card__link">
+    Découvrir
+    <Icon name="arrow-right" size={16} />
+  </span>
+</a>
+
+<style>
+  .category-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    padding: clamp(1.4rem, 3vw, 2.1rem);
+    border: 1px solid var(--line);
+    background: var(--surface);
+    transition:
+      border-color var(--dur) var(--ease),
+      transform var(--dur) var(--ease);
+  }
+
+  .category-card:hover {
+    border-color: var(--primary);
+    transform: translateY(-2px);
+  }
+
+  .category-card__top {
+    display: flex;
+    align-items: baseline;
+    gap: 0.8rem;
+  }
+
+  .category-card__num {
+    color: var(--numeral);
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 1;
+  }
+
+  .category-card h3 {
+    font-family: var(--font-display);
+    font-size: var(--step-2);
+    line-height: 1.1;
+    letter-spacing: -0.015em;
+  }
+
+  .category-card__summary {
+    color: var(--ink-2);
+    font-size: 0.95rem;
+  }
+
+  .tag-list {
+    flex: 1;
+  }
+
+  .category-card__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin-top: 0.2rem;
+    color: var(--primary);
+    font-size: 0.88rem;
+    font-weight: 600;
+  }
+
+  .category-card:hover .category-card__link {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+</style>

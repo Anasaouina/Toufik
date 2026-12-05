@@ -1,0 +1,136 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Button from '../components/Button.astro';
+import CtaBand from '../components/CtaBand.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import ServiceGroup from '../components/ServiceGroup.astro';
+import { business } from '../data/site';
+import { serviceCategories } from '../data/services';
+
+const briefItems = [
+  {
+    title: 'Le support',
+    text: 'Bâche, vinyle, enseigne, véhicule, affiche, document imprimé…',
+  },
+  {
+    title: 'Le format et les dimensions',
+    text: 'Les mesures exactes ou le format souhaité, si vous les connaissez.',
+  },
+  {
+    title: 'La quantité',
+    text: 'Le nombre d’exemplaires ou de supports à produire.',
+  },
+  {
+    title: 'La date souhaitée',
+    text: 'La date à laquelle vous souhaitez disposer de vos supports.',
+  },
+  {
+    title: 'Le visuel',
+    text: 'Un fichier existant ou une demande de conception graphique.',
+  },
+];
+---
+
+<BaseLayout
+  title="Services — Impression, enseigne et habillage | Toufik Saghir"
+  description="Impression offset et grand format, bâche, vinyle, fabrication d’enseignes, pose de façade, habillage de voiture et conception publicitaire."
+>
+  <PageHero
+    eyebrow="Services"
+    title="Impression, signalétique et communication visuelle"
+    text="Huit prestations pour imprimer vos supports, fabriquer et poser vos enseignes, habiller vos véhicules et concevoir votre communication."
+  >
+    <div class="page-hero__actions">
+      <Button href={business.whatsapp.href} external icon="whatsapp">
+        Demander un devis
+      </Button>
+      <Button href="/contact/" variant="secondary">
+        Formulaire de devis
+      </Button>
+    </div>
+  </PageHero>
+
+  <section class="section section--tight">
+    <div class="container">
+      {serviceCategories.map((category, index) => (
+        <ServiceGroup category={category} index={index} />
+      ))}
+    </div>
+  </section>
+
+  <section class="section section--paper2">
+    <div class="container">
+      <SectionHeading
+        eyebrow="Pour chiffrer"
+        title="Ce qu’il nous faut pour préparer un devis"
+        text="Ces informations nous permettent de comprendre votre besoin et de vous répondre utilement."
+      />
+
+      <ul class="brief-list" role="list">
+        {briefItems.map((item, index) => (
+          <li class="brief-list__item">
+            <span class="brief-list__num" aria-hidden="true">
+              {String(index + 1).padStart(2, '0')}
+            </span>
+            <div>
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <CtaBand />
+</BaseLayout>
+
+<style>
+  .brief-list {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .brief-list__item {
+    display: flex;
+    gap: 1rem;
+    padding: 1.15rem 1.25rem;
+    border: 1px solid var(--line);
+    background: var(--surface);
+  }
+
+  .brief-list__num {
+    flex: none;
+    color: var(--numeral);
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 1.1;
+  }
+
+  .brief-list__item h3 {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+
+  .brief-list__item p {
+    margin-top: 0.25rem;
+    color: var(--ink-2);
+    font-size: 0.92rem;
+  }
+
+  @media (min-width: 640px) {
+    .brief-list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1000px) {
+    .brief-list {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+</style>

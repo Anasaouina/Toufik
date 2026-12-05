@@ -1,0 +1,87 @@
+---
+import type { ServiceCategory } from '../data/services';
+import ServiceCard from './ServiceCard.astro';
+
+interface Props {
+  category: ServiceCategory;
+  index: number;
+}
+
+const { category, index } = Astro.props;
+const number = String(index + 1).padStart(2, '0');
+const titleId = `${category.id}-title`;
+---
+
+<section class="service-group" id={category.id} aria-labelledby={titleId}>
+  <header class="service-group__head">
+    <span class="service-group__num" aria-hidden="true">{number}</span>
+    <div>
+      <h2 id={titleId}>{category.title}</h2>
+      <p>{category.summary}</p>
+    </div>
+  </header>
+
+  <div class="service-group__grid">
+    {category.services.map((service) => (
+      <ServiceCard service={service} />
+    ))}
+  </div>
+</section>
+
+<style>
+  .service-group {
+    display: grid;
+    gap: 1.75rem;
+    padding-block: clamp(2rem, 4vw, 3rem);
+    border-top: 1px solid var(--line);
+    scroll-margin-top: 6rem;
+  }
+
+  .service-group__head {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .service-group__num {
+    flex: none;
+    padding-top: 0.3rem;
+    color: var(--numeral);
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 1;
+  }
+
+  .service-group h2 {
+    font-family: var(--font-display);
+    font-size: var(--step-3);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+  }
+
+  .service-group p {
+    margin-top: 0.4rem;
+    max-width: 40rem;
+    color: var(--ink-2);
+    font-size: 0.98rem;
+  }
+
+  .service-group__grid {
+    display: grid;
+    gap: 1rem;
+  }
+
+  @media (min-width: 640px) {
+    .service-group__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1000px) {
+    .service-group {
+      grid-template-columns: 0.9fr 2fr;
+      gap: 3rem;
+    }
+  }
+</style>

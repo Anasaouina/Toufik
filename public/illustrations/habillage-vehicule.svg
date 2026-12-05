@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+  <rect width="800" height="600" fill="#f2ece1"/>
+  <rect x="60" y="60" width="680" height="480" fill="none" stroke="#d9d0c1" stroke-width="2"/>
+  <line x1="60" y1="455" x2="740" y2="455" stroke="#c9bfae" stroke-width="3"/>
+  <rect x="140" y="300" width="410" height="110" rx="10" fill="#faf7f1" stroke="#171512" stroke-width="4"/>
+  <path d="M550 300 h48 l42 46 v64 h-90 z" fill="#faf7f1" stroke="#171512" stroke-width="4"/>
+  <path d="M562 312 h30 l28 30 h-58 z" fill="#cfe9f5" stroke="#171512" stroke-width="3"/>
+  <rect x="175" y="325" width="26" height="60" fill="#009fe3"/>
+  <circle cx="240" cy="355" r="24" fill="#e5007e"/>
+  <rect x="285" y="325" width="70" height="60" fill="#ffd500"/>
+  <g fill="#171512">
+    <rect x="380" y="332" width="120" height="9"/>
+    <rect x="380" y="350" width="96" height="7"/>
+    <rect x="380" y="364" width="110" height="7"/>
+  </g>
+  <circle cx="235" cy="420" r="34" fill="#171512"/>
+  <circle cx="235" cy="420" r="14" fill="#faf7f1"/>
+  <circle cx="555" cy="420" r="34" fill="#171512"/>
+  <circle cx="555" cy="420" r="14" fill="#faf7f1"/>
+  <text x="740" y="565" text-anchor="end" font-family="Arial, sans-serif" font-size="12" letter-spacing="2" fill="#b9ae9c">ILLUSTRATION</text>
+</svg>

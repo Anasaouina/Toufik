@@ -1,0 +1,192 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ContactMethods from '../components/ContactMethods.astro';
+import PageHero from '../components/PageHero.astro';
+import QuoteForm from '../components/QuoteForm.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import { business } from '../data/site';
+
+const steps = [
+  {
+    title: 'Vous remplissez',
+    text: 'Nom, numéro de rappel, service et description du projet.',
+  },
+  {
+    title: 'Vous relisez',
+    text: 'Le message s’ouvre dans WhatsApp ou votre messagerie, prêt à être envoyé.',
+  },
+  {
+    title: 'Vous envoyez',
+    text: 'La conversation continue directement avec Toufik Saghir.',
+  },
+];
+---
+
+<BaseLayout
+  title="Contact & devis | Toufik Saghir"
+  description="Demandez un devis d’impression ou de communication visuelle par WhatsApp, téléphone ou e-mail. Décrivez votre projet en quelques lignes."
+>
+  <PageHero
+    eyebrow="Contact & devis"
+    title="Décrivez votre projet, nous préparons votre devis."
+    text="Par WhatsApp, téléphone ou e-mail. Le formulaire prépare un message que vous relisez avant de l’envoyer."
+  />
+
+  <section class="section section--tight">
+    <div class="container contact-layout">
+      <div class="contact-side">
+        <h2>Nous joindre</h2>
+        <ContactMethods />
+
+        <div class="contact-note">
+          <p>
+            <strong>Pas de stockage.</strong> Ce site n’enregistre aucune donnée
+            et n’utilise ni cookie ni outil de mesure d’audience.
+          </p>
+        </div>
+
+        <p class="contact-side__direct">
+          Vous préférez appeler&#160;?{' '}
+          <a href={business.phone.href}>{business.phone.display}</a>
+        </p>
+      </div>
+
+      <div class="quote-panel" id="devis">
+        <h2 id="devis-title">Demander un devis</h2>
+        <p class="quote-panel__intro">
+          Renseignez les informations utiles. Le bouton WhatsApp ouvre votre
+          application avec le message prérempli.
+        </p>
+        <QuoteForm />
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--paper2">
+    <div class="container">
+      <SectionHeading eyebrow="Déroulé" title="Comment ça marche" />
+
+      <ol class="steps-3" role="list">
+        {steps.map((step, index) => (
+          <li class="steps-3__item">
+            <span class="steps-3__num" aria-hidden="true">
+              {String(index + 1).padStart(2, '0')}
+            </span>
+            <h3>{step.title}</h3>
+            <p>{step.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .contact-layout {
+    display: grid;
+    gap: 2.5rem;
+    align-items: start;
+  }
+
+  .contact-side h2,
+  .quote-panel h2 {
+    margin-bottom: 1.25rem;
+    font-family: var(--font-display);
+    font-size: var(--step-3);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+  }
+
+  .contact-note {
+    margin-top: 1.25rem;
+    padding: 1rem 1.15rem;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink-2);
+    font-size: 0.9rem;
+  }
+
+  .contact-note strong {
+    color: var(--ink);
+  }
+
+  .contact-side__direct {
+    margin-top: 1.25rem;
+    color: var(--ink-2);
+    font-size: 0.92rem;
+  }
+
+  .contact-side__direct a {
+    color: var(--primary);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: var(--primary);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.2em;
+  }
+
+  .contact-side__direct a:hover {
+    color: var(--ink);
+    text-decoration-color: var(--ink);
+  }
+
+  .quote-panel {
+    padding: clamp(1.4rem, 3vw, 2.25rem);
+    border: 1px solid var(--line);
+    background: var(--surface);
+    scroll-margin-top: 6rem;
+  }
+
+  .quote-panel__intro {
+    margin-top: -0.5rem;
+    margin-bottom: 1.5rem;
+    color: var(--ink-2);
+    font-size: 0.95rem;
+  }
+
+  .steps-3 {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  .steps-3__item {
+    padding-top: 1.1rem;
+    border-top: 2px solid var(--ink);
+  }
+
+  .steps-3__num {
+    color: var(--numeral);
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 1;
+  }
+
+  .steps-3__item h3 {
+    margin-top: 0.6rem;
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+  }
+
+  .steps-3__item p {
+    margin-top: 0.35rem;
+    color: var(--ink-2);
+    font-size: 0.94rem;
+  }
+
+  @media (min-width: 640px) {
+    .steps-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 2rem;
+    }
+  }
+
+  @media (min-width: 960px) {
+    .contact-layout {
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 4rem;
+    }
+  }
+</style>

@@ -1,0 +1,46 @@
+:root {
+  /* Paper & ink */
+  --paper: #f6f3ea;
+  --surface: #fffdf8;
+  --paper-2: var(--surface);
+  --paper-3: var(--surface);
+  --ink: #18191b;
+  --ink-2: #66645e;
+  --ink-3: #66645e;
+  --line: #d9d5cb;
+  --line-strong: var(--line);
+  --numeral: var(--ink-2);
+
+  /* Accents */
+  --primary: #2149d8;
+  --on-primary: var(--surface);
+  --cyan: #08a6c8;
+  --magenta: #d62f7d;
+  --yellow: #f0c644;
+
+  /* Focus & feedback */
+  --focus: var(--primary);
+  --focus-inverse: var(--yellow);
+  --error: var(--magenta);
+
+  /* Type */
+  --font-display: 'Fraunces Variable', Georgia, serif;
+  --font-body: 'DM Sans Variable', Arial, sans-serif;
+
+  --step--1: clamp(0.82rem, 0.8rem + 0.1vw, 0.9rem);
+  --step-0: clamp(1rem, 0.97rem + 0.15vw, 1.08rem);
+  --step-1: clamp(1.1rem, 1.04rem + 0.3vw, 1.25rem);
+  --step-2: clamp(1.3rem, 1.18rem + 0.6vw, 1.6rem);
+  --step-3: clamp(1.6rem, 1.35rem + 1.2vw, 2.15rem);
+  --step-4: clamp(2rem, 1.55rem + 2.2vw, 3.25rem);
+  --step-5: clamp(2.5rem, 1.6rem + 4.2vw, 5rem);
+
+  /* Layout */
+  --max: 76rem;
+  --gutter: clamp(1.25rem, 4vw, 3.5rem);
+  --radius: 2px;
+
+  /* Motion */
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur: 0.22s;
+}

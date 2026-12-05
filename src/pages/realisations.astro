@@ -1,0 +1,76 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Button from '../components/Button.astro';
+import CtaBand from '../components/CtaBand.astro';
+import PageHero from '../components/PageHero.astro';
+import WorkCard from '../components/WorkCard.astro';
+import { business } from '../data/site';
+import { realisations } from '../data/realisations';
+---
+
+<BaseLayout
+  title="Réalisations (illustrations) | Toufik Saghir"
+  description="Galerie illustrative de supports imprimés, d’enseignes et d’habillage de véhicule. Les photos de projets réels seront ajoutées dès qu’elles seront disponibles."
+>
+  <PageHero
+    eyebrow="Réalisations"
+    title="Un aperçu de nos supports"
+    text="Cette galerie présente des illustrations de démonstration. Les photos de projets réels seront ajoutées dès qu’elles seront disponibles."
+  >
+    <div class="page-hero__actions">
+      <Button href={business.whatsapp.href} external icon="whatsapp">
+        Parler de votre projet
+      </Button>
+      <Button href="/contact/" variant="secondary">
+        Formulaire de devis
+      </Button>
+    </div>
+  </PageHero>
+
+  <section class="section section--tight">
+    <div class="container">
+      <div class="notice gallery-notice">
+        <p>
+          <strong>Galerie illustrative.</strong> Aucun projet client n’est
+          présenté ici. Chaque visuel est une illustration créée pour montrer
+          le type de support réalisé. Les photos de projets réels remplaceront
+          ces illustrations.
+        </p>
+      </div>
+
+      <div class="gallery-grid">
+        {realisations.map((item) => (
+          <WorkCard item={item} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    title="Un projet similaire à réaliser&#160;?"
+    text="Envoyez-nous vos dimensions, votre quantité et votre date souhaitée. Nous préparons votre devis par WhatsApp, téléphone ou e-mail."
+  />
+</BaseLayout>
+
+<style>
+  .gallery-notice {
+    margin-bottom: 1.75rem;
+  }
+
+  .gallery-grid {
+    display: grid;
+    gap: 1rem;
+  }
+
+  @media (min-width: 640px) {
+    .gallery-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1000px) {
+    .gallery-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+</style>

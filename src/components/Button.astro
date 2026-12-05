@@ -1,0 +1,57 @@
+---
+import Icon from './Icon.astro';
+
+type Variant = 'primary' | 'secondary' | 'ghost' | 'inverse' | 'outline-inverse';
+type IconName = 'whatsapp' | 'phone' | 'mail' | 'arrow-right';
+
+interface Props {
+  href?: string;
+  variant?: Variant;
+  icon?: IconName;
+  external?: boolean;
+  small?: boolean;
+  block?: boolean;
+  type?: 'button' | 'submit';
+  class?: string;
+}
+
+const {
+  href,
+  variant = 'primary',
+  icon,
+  external = false,
+  small = false,
+  block = false,
+  type = 'button',
+  class: className,
+} = Astro.props;
+
+const classes = [
+  'btn',
+  `btn--${variant}`,
+  small && 'btn--sm',
+  block && 'btn--block',
+  className,
+]
+  .filter(Boolean)
+  .join(' ');
+---
+
+{
+  href ? (
+    <a
+      class={classes}
+      href={href}
+      target={external ? '_blank' : undefined}
+      rel={external ? 'noopener noreferrer' : undefined}
+    >
+      {icon && <Icon name={icon} />}
+      <slot />
+    </a>
+  ) : (
+    <button class={classes} type={type}>
+      {icon && <Icon name={icon} />}
+      <slot />
+    </button>
+  )
+}

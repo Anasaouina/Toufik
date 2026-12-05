@@ -1,0 +1,273 @@
+﻿---
+import { business, navItems } from '../data/site';
+import Icon from './Icon.astro';
+import Wordmark from './Wordmark.astro';
+
+const pathname = Astro.url.pathname;
+
+function isCurrent(href: string): boolean {
+  return href === '/' ? pathname === '/' : pathname.startsWith(href);
+}
+---
+
+<div class="topbar" aria-hidden="true"></div>
+<header class="site-header">
+  <div class="container site-header__inner">
+    <Wordmark />
+
+    <div class="header-actions">
+      <a
+        class="btn btn--primary btn--sm header-cta"
+        href={business.whatsapp.href}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <Icon name="whatsapp" />
+        <span class="header-cta__long">Devis WhatsApp</span>
+        <span class="header-cta__short">Devis</span>
+      </a>
+      <button
+        class="nav-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="site-nav"
+        aria-label="Ouvrir le menu"
+        data-nav-toggle
+      >
+        <span class="nav-toggle__menu"><Icon name="menu" /></span>
+        <span class="nav-toggle__close"><Icon name="close" /></span>
+      </button>
+    </div>
+
+    <nav
+      class="site-nav"
+      id="site-nav"
+      aria-label="Navigation principale"
+      data-nav
+    >
+      <ul role="list">
+        {navItems.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              aria-current={isCurrent(item.href) ? 'page' : undefined}
+            >
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('[data-nav-toggle]');
+  const nav = document.querySelector<HTMLElement>('[data-nav]');
+
+  if (toggle && nav) {
+    const setOpen = (open: boolean) => {
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
+      nav.dataset.open = String(open);
+    };
+
+    setOpen(false);
+
+    toggle.addEventListener('click', () => {
+      setOpen(toggle.getAttribute('aria-expanded') !== 'true');
+    });
+
+    nav.addEventListener('click', (event) => {
+      const target = event.target as HTMLElement;
+      if (target.closest('a')) {
+        setOpen(false);
+      }
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (
+        event.key === 'Escape' &&
+        toggle.getAttribute('aria-expanded') === 'true'
+      ) {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+
+    const desktop = window.matchMedia('(min-width: 900px)');
+    desktop.addEventListener('change', (event) => {
+      if (event.matches) {
+        setOpen(false);
+      }
+    });
+  }
+</script>
+
+<style>
+  .topbar {
+    height: 6px;
+    background: linear-gradient(
+      90deg,
+      var(--cyan) 0 25%,
+      var(--magenta) 25% 50%,
+      var(--yellow) 50% 75%,
+      var(--primary) 75%
+    );
+  }
+
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--paper);
+    background: color-mix(in srgb, var(--paper) 94%, transparent);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .site-header__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+    padding-block: 0.8rem;
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-left: auto;
+    order: 2;
+  }
+
+  .site-nav {
+    order: 3;
+    flex-basis: 100%;
+  }
+
+  .site-nav ul {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .site-nav a {
+    display: block;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--line);
+    color: var(--ink-2);
+    font-size: 0.95rem;
+    font-weight: 500;
+  }
+
+  .site-nav a:hover {
+    color: var(--ink);
+  }
+
+  .site-nav a[aria-current='page'] {
+    color: var(--primary);
+    font-weight: 600;
+  }
+
+  .nav-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+    background: transparent;
+    color: var(--ink);
+    transition:
+      border-color var(--dur) var(--ease),
+      color var(--dur) var(--ease);
+  }
+
+  .nav-toggle:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+
+  .nav-toggle__close {
+    display: none;
+  }
+
+  .nav-toggle[aria-expanded='true'] .nav-toggle__menu {
+    display: none;
+  }
+
+  .nav-toggle[aria-expanded='true'] .nav-toggle__close {
+    display: inline-flex;
+  }
+
+  .header-cta__long {
+    display: none;
+  }
+
+  .header-cta__short {
+    display: inline;
+  }
+
+  :global(.js) .site-nav {
+    display: none;
+  }
+
+  :global(.js) .site-nav[data-open='true'] {
+    display: block;
+  }
+
+  @media (min-width: 560px) {
+    .header-cta__long {
+      display: inline;
+    }
+
+    .header-cta__short {
+      display: none;
+    }
+  }
+
+  @media (min-width: 900px) {
+    .site-header__inner {
+      flex-wrap: nowrap;
+    }
+
+    .site-nav {
+      order: 2;
+      flex-basis: auto;
+      margin-left: auto;
+    }
+
+    .header-actions {
+      order: 3;
+      margin-left: 0;
+    }
+
+    .site-nav ul {
+      flex-direction: row;
+      gap: clamp(1rem, 2.2vw, 2rem);
+    }
+
+    .site-nav a {
+      padding: 0.4rem 0;
+      border-bottom: 2px solid transparent;
+    }
+
+    .site-nav a:hover {
+      border-color: var(--ink-2);
+    }
+
+    .site-nav a[aria-current='page'] {
+      border-color: var(--primary);
+    }
+
+    .nav-toggle {
+      display: none;
+    }
+
+    :global(.js) .site-nav {
+      display: block;
+    }
+  }
+</style>

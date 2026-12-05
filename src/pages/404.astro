@@ -1,0 +1,67 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Button from '../components/Button.astro';
+---
+
+<BaseLayout
+  title="Page introuvable | Toufik Saghir"
+  description="La page demandée n’existe pas ou a été déplacée."
+  noindex
+>
+  <section class="section notfound">
+    <div class="container notfound__inner">
+      <p class="eyebrow">Erreur 404</p>
+      <p class="notfound__code" aria-hidden="true">404</p>
+      <h1>Cette page n’existe pas.</h1>
+      <p class="notfound__text">
+        Le lien est peut-être incorrect, ou la page a été déplacée.
+      </p>
+      <div class="notfound__actions">
+        <Button href="/">Retour à l’accueil</Button>
+        <Button href="/contact/" variant="secondary">Contact & devis</Button>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .notfound {
+    min-height: 60vh;
+  }
+
+  .notfound__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+    max-width: 44rem;
+  }
+
+  .notfound__code {
+    color: var(--numeral);
+    font-family: var(--font-display);
+    font-size: clamp(5rem, 18vw, 11rem);
+    font-weight: 600;
+    line-height: 0.8;
+    letter-spacing: -0.04em;
+  }
+
+  .notfound h1 {
+    font-family: var(--font-display);
+    font-size: var(--step-4);
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+  }
+
+  .notfound__text {
+    color: var(--ink-2);
+    font-size: var(--step-1);
+  }
+
+  .notfound__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+  }
+</style>
