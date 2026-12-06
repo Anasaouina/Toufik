@@ -1,23 +1,24 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
-  <rect width="800" height="600" fill="#f2ece1"/>
-  <rect x="60" y="60" width="680" height="480" fill="none" stroke="#d9d0c1" stroke-width="2"/>
-  <circle cx="650" cy="140" r="46" fill="#ffd500"/>
-  <rect x="230" y="420" width="30" height="120" fill="#171512"/>
-  <rect x="540" y="420" width="30" height="120" fill="#171512"/>
-  <rect x="130" y="120" width="540" height="300" fill="#faf7f1" stroke="#171512" stroke-width="4"/>
-  <rect x="130" y="120" width="540" height="26" fill="#171512"/>
-  <rect x="130" y="146" width="180" height="274" fill="#009fe3"/>
-  <circle cx="430" cy="250" r="72" fill="#e5007e"/>
-  <rect x="520" y="180" width="120" height="60" fill="#ffd500"/>
-  <g fill="#faf7f1">
-    <rect x="160" y="210" width="120" height="14"/>
-    <rect x="160" y="236" width="90" height="10"/>
-    <rect x="160" y="256" width="110" height="10"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-labelledby="title desc">
+  <title id="title">Panneau publicitaire — illustration</title>
+  <desc id="desc">Exemple de composition pour un panneau publicitaire.</desc>
+  <rect width="800" height="600" fill="#1B1F23"/>
+  <rect x="1" y="1" width="798" height="598" fill="none" stroke="#363D42"/>
+  <g stroke="#B7BCC0" stroke-width="2" fill="none">
+    <path d="M32 52V32h20"/>
+    <path d="M768 52V32h-20"/>
+    <path d="M32 548v20h20"/>
+    <path d="M768 548v20h-20"/>
   </g>
-  <g fill="#171512">
-    <rect x="340" y="350" width="280" height="12"/>
-    <rect x="340" y="374" width="220" height="8"/>
-    <rect x="340" y="390" width="240" height="8"/>
-  </g>
-  <text x="740" y="565" text-anchor="end" font-family="Arial, sans-serif" font-size="12" letter-spacing="2" fill="#b9ae9c">ILLUSTRATION</text>
+  <text x="48" y="48" font-family="Arial, Helvetica, sans-serif" font-size="11" letter-spacing="2" fill="#B7BCC0">ILLUSTRATION — EXEMPLE DE SUPPORT</text>
+
+  <rect x="110" y="112" width="580" height="308" fill="#252B30" stroke="#363D42"/>
+  <rect x="140" y="142" width="250" height="248" fill="#35C6D8"/>
+  <text x="166" y="214" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="700" letter-spacing="2" fill="#111315">VOTRE</text>
+  <text x="166" y="254" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="700" letter-spacing="2" fill="#111315">MESSAGE</text>
+  <circle cx="584" cy="226" r="62" fill="#F04D9B"/>
+  <rect x="430" y="350" width="220" height="16" fill="#F3CC4E"/>
+  <rect x="220" y="420" width="26" height="104" fill="#363D42"/>
+  <rect x="554" y="420" width="26" height="104" fill="#363D42"/>
+  <path d="M110 524h580" stroke="#363D42"/>
+  <text x="560" y="560" font-family="Arial, Helvetica, sans-serif" font-size="10" letter-spacing="2" fill="#B7BCC0">TOUFIK SAGHIR / STUDIO</text>
 </svg>

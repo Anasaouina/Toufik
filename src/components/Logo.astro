@@ -1,0 +1,120 @@
+---
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<a class:list={['logo', className]} href="/">
+  <svg
+    class="logo__mark"
+    viewBox="0 0 64 64"
+    aria-hidden="true"
+    focusable="false"
+  >
+    <rect
+      class="logo__tile"
+      x="0.5"
+      y="0.5"
+      width="63"
+      height="63"
+      rx="13.5"
+      fill="var(--bg)"
+      stroke="var(--border)"
+    />
+
+    <g
+      stroke="var(--text-muted)"
+      stroke-width="2"
+      stroke-linecap="square"
+      fill="none"
+    >
+      <path d="M12 8v10M8 12h10" />
+      <path d="M52 8v10M46 12h10" />
+      <path d="M12 56V46M8 52h10" />
+      <path d="M52 56V46M46 52h10" />
+    </g>
+
+    <circle cx="12" cy="12" r="2" fill="var(--cyan)" />
+    <circle cx="52" cy="12" r="2" fill="var(--magenta)" />
+    <circle cx="12" cy="52" r="2" fill="var(--yellow)" />
+    <circle cx="52" cy="52" r="2" fill="var(--text)" />
+
+    <path d="M20 22h14v5h-4.5v15h-5V27H20z" fill="var(--text)" />
+    <path
+      d="M49 22H38v5h6v3h-6v12h11v-5h-6v-2h6V22z"
+      fill="var(--cyan)"
+    />
+  </svg>
+
+  <span class="logo__text">
+    <span class="logo__name">Toufik Saghir</span>
+    <span class="logo__descriptor">IMPRESSION · COMMUNICATION VISUELLE</span>
+  </span>
+  <span class="visually-hidden">— Accueil</span>
+</a>
+
+<style>
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    min-height: 44px;
+    color: var(--text);
+  }
+
+  .logo__mark {
+    width: 44px;
+    height: 44px;
+    flex: none;
+  }
+
+  .logo__tile {
+    transition: stroke var(--dur) var(--ease);
+  }
+
+  .logo:hover .logo__tile {
+    stroke: var(--cyan);
+  }
+
+  .logo__text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.18rem;
+  }
+
+  .logo__name {
+    font-family: var(--font-display);
+    font-size: 1.12rem;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.025em;
+  }
+
+  .logo__descriptor {
+    color: var(--text-muted);
+    font-family: var(--font-display);
+    font-size: 0.56rem;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: 0.14em;
+  }
+
+  @media (max-width: 520px) {
+    .logo__mark {
+      width: 40px;
+      height: 40px;
+    }
+
+    .logo__descriptor {
+      display: none;
+    }
+  }
+
+  @media (max-width: 360px) {
+    .logo__name {
+      font-size: 1rem;
+    }
+  }
+</style>

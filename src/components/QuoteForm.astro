@@ -1,12 +1,14 @@
 ---
-import { allServices } from '../data/services';
+import { business } from '../data/site';
+import { serviceCategories } from '../data/services';
 ---
 
 <form
-  id="devis"
+  id="devis-form"
   class="quote-form"
   novalidate
   aria-labelledby="devis-title"
+  data-quote-form
 >
   <fieldset class="quote-form__fields">
     <legend class="visually-hidden">
@@ -23,6 +25,7 @@ import { allServices } from '../data/services';
           name="name"
           type="text"
           autocomplete="name"
+          maxlength="80"
           required
           aria-required="true"
           aria-describedby="err-name"
@@ -40,12 +43,13 @@ import { allServices } from '../data/services';
           type="tel"
           inputmode="tel"
           autocomplete="tel"
+          maxlength="30"
           required
           aria-required="true"
           aria-describedby="hint-phone err-phone"
         />
         <p class="field__hint" id="hint-phone">
-          Un numéro pour vous rappeler.
+          Un numéro pour vous répondre.
         </p>
         <p class="field__error" id="err-phone" hidden></p>
       </div>
@@ -54,8 +58,12 @@ import { allServices } from '../data/services';
         <label for="quote-service">Service</label>
         <select id="quote-service" name="service">
           <option value="">Je ne sais pas encore</option>
-          {allServices.map((service) => (
-            <option value={service.name}>{service.name}</option>
+          {serviceCategories.map((category) => (
+            <optgroup label={category.title}>
+              {category.services.map((service) => (
+                <option value={service.name}>{service.name}</option>
+              ))}
+            </optgroup>
           ))}
         </select>
       </div>
@@ -66,12 +74,16 @@ import { allServices } from '../data/services';
           id="quote-format"
           name="format"
           type="text"
-          placeholder="Ex. 2 m × 1 m, 500 ex."
+          maxlength="200"
+          placeholder="Ex. 2 m × 1 m, 500 exemplaires"
         />
       </div>
 
       <div class="field">
-        <label for="quote-date">Date souhaitée</label>
+        <label for="quote-date">
+          Date souhaitée
+          <span class="field__optional">(facultatif)</span>
+        </label>
         <input id="quote-date" name="date" type="date" />
       </div>
 
@@ -89,7 +101,7 @@ import { allServices } from '../data/services';
           aria-describedby="hint-description err-description"
         ></textarea>
         <p class="field__hint" id="hint-description">
-          Support, usage, visuel existant, lieu de pose…
+          Support, usage, visuel existant, contexte du projet…
         </p>
         <p class="field__error" id="err-description" hidden></p>
       </div>
@@ -109,14 +121,20 @@ import { allServices } from '../data/services';
       class="btn btn--secondary btn--block"
       data-email-action
     >
-      Envoyer par e-mail
+      Préparer un e-mail
     </button>
   </div>
 
   <p class="quote-form__note">
-    Ce formulaire prépare un message : WhatsApp s’ouvre pour que vous le
-    relisiez et l’envoyiez vous-même. Aucune donnée n’est enregistrée sur ce
-    site.
+    Ce site ne stocke ni n’envoie votre demande. Le message est préparé dans
+    WhatsApp ; vous le relisez et l’envoyez vous-même. Si WhatsApp ne s’ouvre
+    pas, utilisez le
+    <a
+      class="text-link"
+      href={business.whatsapp.href}
+      target="_blank"
+      rel="noopener noreferrer"
+    >lien direct</a>.
   </p>
 
   <p class="quote-form__status" role="status" aria-live="polite" data-status></p>
@@ -131,7 +149,7 @@ import { allServices } from '../data/services';
     type QuoteInput,
   } from '../lib/quote';
 
-  const form = document.querySelector<HTMLFormElement>('#devis');
+  const form = document.querySelector<HTMLFormElement>('[data-quote-form]');
 
   if (form) {
     const nameInput = form.querySelector<HTMLInputElement>('#quote-name');
@@ -186,7 +204,10 @@ import { allServices } from '../data/services';
           input: phoneInput,
           error: phoneError,
           message: 'Indiquez un numéro de téléphone valide.',
-          valid: (value: string) => value.replace(/\D/g, '').length >= 6,
+          valid: (value: string) => {
+            const digits = value.replace(/\D/g, '');
+            return digits.length >= 6 && digits.length <= 15;
+          },
         },
         {
           input: descriptionInput,
@@ -259,6 +280,24 @@ import { allServices } from '../data/services';
         }
       }
 
+      const showWhatsAppStatus = (url: string, opened: boolean) => {
+        status.replaceChildren();
+
+        status.append(
+          opened
+            ? 'WhatsApp s’ouvre dans un nouvel onglet avec votre message prérempli. Relisez-le puis envoyez-le. Ce site n’enregistre rien. '
+            : 'Le nouvel onglet a peut-être été bloqué. Ouvrez WhatsApp directement avec ce lien, relisez le message puis envoyez-le. ',
+        );
+
+        const link = document.createElement('a');
+        link.href = url;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.className = 'text-link';
+        link.textContent = opened ? 'Rouvrir WhatsApp' : 'Ouvrir WhatsApp';
+        status.append(link);
+      };
+
       form.addEventListener('submit', (event) => {
         event.preventDefault();
 
@@ -268,22 +307,19 @@ import { allServices } from '../data/services';
           return;
         }
 
-        const message = buildQuoteMessage(collect());
-        const url = buildWhatsAppUrl(message);
+        const url = buildWhatsAppUrl(buildQuoteMessage(collect()));
+        let openedWindow: Window | null = null;
 
-        status.replaceChildren();
-        status.append(
-          'WhatsApp s’ouvre dans un nouvel onglet avec votre message prérempli. Relisez-le puis appuyez sur Envoyer. Ce site n’enregistre rien. ',
-        );
+        try {
+          openedWindow = window.open(url, '_blank');
+          if (openedWindow) {
+            openedWindow.opener = null;
+          }
+        } catch {
+          openedWindow = null;
+        }
 
-        const link = document.createElement('a');
-        link.href = url;
-        link.target = '_blank';
-        link.rel = 'noopener noreferrer';
-        link.className = 'text-link';
-        link.textContent = 'Ouvrir WhatsApp';
-        status.append(link);
-        link.click();
+        showWhatsAppStatus(url, Boolean(openedWindow));
       });
 
       emailButton.addEventListener('click', () => {
@@ -331,23 +367,40 @@ import { allServices } from '../data/services';
   }
 
   .field label {
-    font-size: 0.85rem;
+    color: var(--text);
+    font-family: var(--font-display);
+    font-size: 0.82rem;
     font-weight: 600;
   }
 
   .field__req {
-    color: var(--primary);
+    color: var(--cyan);
+  }
+
+  .field__optional {
+    color: var(--text-muted);
+    font-family: var(--font-body);
+    font-size: 0.78rem;
+    font-weight: 400;
   }
 
   .field input,
   .field select,
   .field textarea {
     width: 100%;
+    min-height: 44px;
     padding: 0.72rem 0.8rem;
-    border: 1.5px solid var(--ink-2);
+    border: 1px solid var(--control-border);
     border-radius: var(--radius);
-    background: var(--paper);
-    color: var(--ink);
+    background: var(--bg);
+    color: var(--text);
+    transition: border-color var(--dur) var(--ease);
+  }
+
+  .field input:hover,
+  .field select:hover,
+  .field textarea:hover {
+    border-color: var(--text-muted);
   }
 
   .field textarea {
@@ -358,7 +411,7 @@ import { allServices } from '../data/services';
   .field input:focus,
   .field select:focus,
   .field textarea:focus {
-    border-color: var(--primary);
+    border-color: var(--cyan);
   }
 
   .field [aria-invalid='true'],
@@ -367,18 +420,20 @@ import { allServices } from '../data/services';
   }
 
   .field__hint {
-    color: var(--ink-3);
+    color: var(--text-muted);
     font-size: 0.78rem;
   }
 
   .field__error {
-    color: var(--error);
-    font-size: 0.8rem;
+    padding-left: 0.55rem;
+    border-left: 3px solid var(--magenta);
+    color: var(--text);
+    font-size: 0.82rem;
     font-weight: 600;
   }
 
   .quote-form__required {
-    color: var(--ink-3);
+    color: var(--text-muted);
     font-size: 0.78rem;
   }
 
@@ -388,22 +443,18 @@ import { allServices } from '../data/services';
   }
 
   .quote-form__note {
-    color: var(--ink-2);
+    color: var(--text-muted);
     font-size: 0.86rem;
   }
 
   .quote-form__status {
     min-height: 1.5rem;
-    color: var(--ink-2);
+    color: var(--text-muted);
     font-size: 0.9rem;
   }
 
   .quote-form__status:empty {
     display: none;
-  }
-
-  .quote-form__status :global(.text-link) {
-    text-decoration-color: var(--primary);
   }
 
   @media (min-width: 560px) {

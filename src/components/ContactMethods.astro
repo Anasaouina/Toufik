@@ -15,11 +15,9 @@ import Icon from './Icon.astro';
         <Icon name="whatsapp" size={22} />
       </span>
       <span class="contact-card__content">
-        <span class="contact-card__label">WhatsApp — action principale</span>
+        <span class="contact-card__label">WhatsApp</span>
         <span class="contact-card__value">{business.whatsapp.display}</span>
-        <span class="contact-card__note">
-          Lien international : {business.whatsapp.international}
-        </span>
+        <span class="contact-card__note">Message direct</span>
       </span>
       <span class="contact-card__arrow" aria-hidden="true">
         <Icon name="arrow-right" size={18} />
@@ -74,8 +72,9 @@ import Icon from './Icon.astro';
     grid-template-columns: auto 1fr auto;
     align-items: center;
     gap: 0.9rem;
-    padding: 1.05rem 1.15rem;
-    border: 1px solid var(--line);
+    min-height: 76px;
+    padding: 1rem 1.1rem;
+    border: 1px solid var(--border);
     background: var(--surface);
     transition:
       border-color var(--dur) var(--ease),
@@ -83,12 +82,12 @@ import Icon from './Icon.astro';
   }
 
   .contact-card:hover {
-    border-color: var(--primary);
+    border-color: var(--cyan);
     transform: translateY(-1px);
   }
 
   .contact-card--wa {
-    border-left: 4px solid var(--primary);
+    border-left: 3px solid var(--cyan);
   }
 
   .contact-card__icon {
@@ -96,13 +95,13 @@ import Icon from './Icon.astro';
     place-items: center;
     width: 42px;
     height: 42px;
-    background: var(--paper);
-    color: var(--ink);
+    background: var(--surface-raised);
+    color: var(--text);
   }
 
   .contact-card--wa .contact-card__icon {
-    background: var(--primary);
-    color: var(--on-primary);
+    background: var(--cyan);
+    color: var(--on-accent);
   }
 
   .contact-card__content {
@@ -113,16 +112,17 @@ import Icon from './Icon.astro';
   }
 
   .contact-card__label {
-    color: var(--ink-3);
-    font-size: 0.66rem;
+    color: var(--text-muted);
+    font-family: var(--font-display);
+    font-size: 0.64rem;
     font-weight: 600;
-    letter-spacing: 0.12em;
+    letter-spacing: 0.13em;
     text-transform: uppercase;
   }
 
   .contact-card__value {
     font-family: var(--font-display);
-    font-size: 1.2rem;
+    font-size: 1.18rem;
     font-weight: 600;
     line-height: 1.15;
     overflow-wrap: anywhere;
@@ -130,20 +130,26 @@ import Icon from './Icon.astro';
 
   .contact-card__value--email {
     font-family: var(--font-body);
-    font-size: 0.98rem;
+    font-size: 0.96rem;
     font-weight: 600;
   }
 
   .contact-card__note {
-    color: var(--ink-3);
+    color: var(--text-muted);
     font-size: 0.78rem;
   }
 
   .contact-card__arrow {
-    color: var(--ink-3);
+    color: var(--text-muted);
   }
 
   .contact-card:hover .contact-card__arrow {
-    color: var(--primary);
+    color: var(--cyan);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .contact-card:hover {
+      transform: none;
+    }
   }
 </style>

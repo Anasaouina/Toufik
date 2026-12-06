@@ -1,8 +1,9 @@
 export const business = {
   name: 'Toufik Saghir',
   tagline: 'Impression & communication visuelle',
+  descriptor: 'IMPRESSION · COMMUNICATION VISUELLE',
   description:
-    "Impression offset et grand format, bâche, vinyle, fabrication d'enseignes, pose de façade, habillage de voiture et conception publicitaire.",
+    'Impression offset et grand format, bâche, vinyle, fabrication d’enseignes, pose de façade, habillage de voiture et conception publicitaire.',
   phone: {
     display: '069 145 9787',
     href: 'tel:+212691459787',
@@ -10,7 +11,7 @@ export const business = {
   },
   whatsapp: {
     display: '063 232 9141',
-    international: '+212632329141',
+    international: '+212 632 329 141',
     number: '212632329141',
     href: 'https://wa.me/212632329141',
   },
@@ -29,6 +30,6 @@ export type NavItem = {
 export const navItems: NavItem[] = [
   { label: 'Accueil', href: '/' },
   { label: 'Services', href: '/services/' },
-  { label: 'Réalisations', href: '/realisations/' },
-  { label: 'Contact & Devis', href: '/contact/' },
+  { label: 'Supports', href: '/realisations/' },
+  { label: 'Contact', href: '/contact/' },
 ];

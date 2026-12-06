@@ -1,7 +1,7 @@
 ﻿---
 import { business, navItems } from '../data/site';
 import Icon from './Icon.astro';
-import Wordmark from './Wordmark.astro';
+import Logo from './Logo.astro';
 
 const pathname = Astro.url.pathname;
 
@@ -10,10 +10,29 @@ function isCurrent(href: string): boolean {
 }
 ---
 
-<div class="topbar" aria-hidden="true"></div>
 <header class="site-header">
   <div class="container site-header__inner">
-    <Wordmark />
+    <Logo />
+
+    <nav
+      class="site-nav"
+      id="site-nav"
+      aria-label="Navigation principale"
+      data-nav
+    >
+      <ul role="list">
+        {navItems.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              aria-current={isCurrent(item.href) ? 'page' : undefined}
+            >
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
 
     <div class="header-actions">
       <a
@@ -38,38 +57,28 @@ function isCurrent(href: string): boolean {
         <span class="nav-toggle__close"><Icon name="close" /></span>
       </button>
     </div>
-
-    <nav
-      class="site-nav"
-      id="site-nav"
-      aria-label="Navigation principale"
-      data-nav
-    >
-      <ul role="list">
-        {navItems.map((item) => (
-          <li>
-            <a
-              href={item.href}
-              aria-current={isCurrent(item.href) ? 'page' : undefined}
-            >
-              {item.label}
-            </a>
-          </li>
-        ))}
-      </ul>
-    </nav>
   </div>
 </header>
 
 <script>
   const toggle = document.querySelector<HTMLButtonElement>('[data-nav-toggle]');
   const nav = document.querySelector<HTMLElement>('[data-nav]');
+  const header = document.querySelector<HTMLElement>('.site-header');
 
-  if (toggle && nav) {
-    const setOpen = (open: boolean) => {
+  if (toggle && nav && header) {
+    const firstLink = nav.querySelector<HTMLAnchorElement>('a');
+
+    const setOpen = (open: boolean, restoreFocus = false) => {
       toggle.setAttribute('aria-expanded', String(open));
       toggle.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
       nav.dataset.open = String(open);
+
+      if (open && firstLink) {
+        firstLink.focus();
+      }
+      if (!open && restoreFocus) {
+        toggle.focus();
+      }
     };
 
     setOpen(false);
@@ -90,8 +99,18 @@ function isCurrent(href: string): boolean {
         event.key === 'Escape' &&
         toggle.getAttribute('aria-expanded') === 'true'
       ) {
+        setOpen(false, true);
+      }
+    });
+
+    document.addEventListener('click', (event) => {
+      if (toggle.getAttribute('aria-expanded') !== 'true') {
+        return;
+      }
+
+      const target = event.target as Node;
+      if (!header.contains(target)) {
         setOpen(false);
-        toggle.focus();
       }
     });
 
@@ -105,25 +124,12 @@ function isCurrent(href: string): boolean {
 </script>
 
 <style>
-  .topbar {
-    height: 6px;
-    background: linear-gradient(
-      90deg,
-      var(--cyan) 0 25%,
-      var(--magenta) 25% 50%,
-      var(--yellow) 50% 75%,
-      var(--primary) 75%
-    );
-  }
-
   .site-header {
     position: sticky;
     top: 0;
     z-index: 50;
-    background: var(--paper);
-    background: color-mix(in srgb, var(--paper) 94%, transparent);
-    backdrop-filter: blur(10px);
-    border-bottom: 1px solid var(--line);
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
   }
 
   .site-header__inner {
@@ -131,7 +137,7 @@ function isCurrent(href: string): boolean {
     flex-wrap: wrap;
     align-items: center;
     gap: 1rem;
-    padding-block: 0.8rem;
+    padding-block: 0.85rem;
   }
 
   .header-actions {
@@ -154,20 +160,21 @@ function isCurrent(href: string): boolean {
 
   .site-nav a {
     display: block;
-    padding: 0.75rem 0;
-    border-bottom: 1px solid var(--line);
-    color: var(--ink-2);
-    font-size: 0.95rem;
-    font-weight: 500;
+    padding: 0.8rem 0;
+    border-bottom: 1px solid var(--border);
+    color: var(--text-muted);
+    font-family: var(--font-display);
+    font-size: 0.96rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
   }
 
   .site-nav a:hover {
-    color: var(--ink);
+    color: var(--text);
   }
 
   .site-nav a[aria-current='page'] {
-    color: var(--primary);
-    font-weight: 600;
+    color: var(--cyan);
   }
 
   .nav-toggle {
@@ -176,18 +183,18 @@ function isCurrent(href: string): boolean {
     justify-content: center;
     width: 44px;
     height: 44px;
-    border: 1px solid var(--line-strong);
+    border: 1px solid var(--border);
     border-radius: var(--radius);
     background: transparent;
-    color: var(--ink);
+    color: var(--text);
     transition:
       border-color var(--dur) var(--ease),
       color var(--dur) var(--ease);
   }
 
   .nav-toggle:hover {
-    border-color: var(--primary);
-    color: var(--primary);
+    border-color: var(--cyan);
+    color: var(--cyan);
   }
 
   .nav-toggle__close {
@@ -250,16 +257,16 @@ function isCurrent(href: string): boolean {
     }
 
     .site-nav a {
-      padding: 0.4rem 0;
+      padding: 0.45rem 0;
       border-bottom: 2px solid transparent;
     }
 
     .site-nav a:hover {
-      border-color: var(--ink-2);
+      border-color: var(--border);
     }
 
     .site-nav a[aria-current='page'] {
-      border-color: var(--primary);
+      border-color: var(--cyan);
     }
 
     .nav-toggle {

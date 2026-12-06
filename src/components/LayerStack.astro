@@ -1,0 +1,173 @@
+---
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<div class:list={['layer-stack', className]} aria-hidden="true">
+  <div class="layer-stack__scene">
+    <span class="layer-stack__sheet layer-stack__sheet--back"></span>
+    <span class="layer-stack__sheet layer-stack__sheet--mid"></span>
+
+    <span class="layer-stack__sheet layer-stack__sheet--front">
+      <span class="layer-stack__crop layer-stack__crop--tl"></span>
+      <span class="layer-stack__crop layer-stack__crop--br"></span>
+      <span class="layer-stack__label">SUPPORTS</span>
+      <strong class="layer-stack__title">IMPRIMÉS</strong>
+      <span class="layer-stack__bars"><i></i><i></i><i></i></span>
+      <span class="layer-stack__meta">PAPIER · BÂCHE · VINYLE</span>
+      <span class="layer-stack__mark">TS</span>
+    </span>
+
+    <span class="layer-stack__sheet layer-stack__sheet--accent"></span>
+  </div>
+</div>
+
+<style>
+  .layer-stack {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-height: 320px;
+    padding: clamp(1.5rem, 4vw, 3rem);
+    perspective: 1000px;
+    overflow: hidden;
+  }
+
+  .layer-stack__scene {
+    position: relative;
+    width: min(78%, 390px);
+    aspect-ratio: 4 / 3;
+    transform-style: preserve-3d;
+    transform: rotateX(54deg) rotateZ(-10deg);
+  }
+
+  .layer-stack__sheet {
+    position: absolute;
+    inset: 0;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    box-shadow: 0 20px 34px rgba(0, 0, 0, 0.36);
+  }
+
+  .layer-stack__sheet--back {
+    background: var(--surface-raised);
+    transform: translate3d(-26px, 24px, -34px);
+  }
+
+  .layer-stack__sheet--mid {
+    background: var(--magenta);
+    transform: translate3d(-10px, 10px, -18px);
+  }
+
+  .layer-stack__sheet--accent {
+    background: var(--cyan);
+    transform: translate3d(24px, -14px, 8px);
+  }
+
+  .layer-stack__sheet--front {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    padding: clamp(1rem, 2.4vw, 1.4rem);
+    background: var(--text);
+    color: var(--on-accent);
+    transform: translate3d(0, 0, 28px);
+  }
+
+  .layer-stack__label,
+  .layer-stack__meta {
+    font-family: var(--font-display);
+    font-size: 0.54rem;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .layer-stack__title {
+    margin-top: auto;
+    font-family: var(--font-display);
+    font-size: clamp(1.65rem, 3.6vw, 2.65rem);
+    font-weight: 700;
+    line-height: 0.9;
+    letter-spacing: -0.055em;
+  }
+
+  .layer-stack__bars {
+    display: flex;
+    gap: 0.28rem;
+  }
+
+  .layer-stack__bars i {
+    width: 0.7rem;
+    height: 0.24rem;
+  }
+
+  .layer-stack__bars i:nth-child(1) {
+    background: var(--cyan);
+  }
+
+  .layer-stack__bars i:nth-child(2) {
+    background: var(--magenta);
+  }
+
+  .layer-stack__bars i:nth-child(3) {
+    background: var(--yellow);
+  }
+
+  .layer-stack__meta {
+    color: rgba(17, 19, 21, 0.62);
+  }
+
+  .layer-stack__mark {
+    position: absolute;
+    right: 1rem;
+    bottom: 0.85rem;
+    color: var(--cyan);
+    font-family: var(--font-display);
+    font-size: 2.4rem;
+    font-weight: 700;
+    line-height: 0.8;
+    letter-spacing: -0.08em;
+  }
+
+  .layer-stack__crop {
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    border-color: rgba(17, 19, 21, 0.46);
+    border-style: solid;
+  }
+
+  .layer-stack__crop--tl {
+    top: 0.7rem;
+    left: 0.7rem;
+    border-width: 1px 0 0 1px;
+  }
+
+  .layer-stack__crop--br {
+    right: 0.7rem;
+    bottom: 0.7rem;
+    border-width: 0 1px 1px 0;
+  }
+
+  @media (max-width: 640px) {
+    .layer-stack {
+      min-height: 260px;
+      padding-inline: 1.25rem;
+    }
+
+    .layer-stack__scene {
+      width: min(82%, 320px);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .layer-stack__scene {
+      transform: rotateX(46deg) rotateZ(-6deg);
+    }
+  }
+</style>

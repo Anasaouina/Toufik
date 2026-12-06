@@ -15,7 +15,7 @@ export type QuoteInput = {
  */
 export function buildQuoteMessage(input: QuoteInput): string {
   const lines = [
-    `Bonjour ${business.name},`,
+    'Bonjour,',
     '',
     'Je souhaite un devis.',
     '',

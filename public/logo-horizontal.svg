@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="80" viewBox="0 0 420 80" role="img" aria-labelledby="logo-title logo-desc">
+  <title id="logo-title">Toufik Saghir — Impression &amp; communication visuelle</title>
+  <desc id="logo-desc">Logo horizontal avec monogramme TS, repères d’impression et wordmark.</desc>
+  <g transform="translate(8 8)">
+    <rect x="0.5" y="0.5" width="63" height="63" rx="13.5" fill="#111315" stroke="#363D42"/>
+    <g stroke="#B7BCC0" stroke-width="2" stroke-linecap="square" fill="none">
+      <path d="M12 8v10M8 12h10"/>
+      <path d="M52 8v10M46 12h10"/>
+      <path d="M12 56V46M8 52h10"/>
+      <path d="M52 56V46M46 52h10"/>
+    </g>
+    <circle cx="12" cy="12" r="2" fill="#35C6D8"/>
+    <circle cx="52" cy="12" r="2" fill="#F04D9B"/>
+    <circle cx="12" cy="52" r="2" fill="#F3CC4E"/>
+    <circle cx="52" cy="52" r="2" fill="#F5F2E9"/>
+    <path d="M20 22h14v5h-4.5v15h-5V27H20z" fill="#F5F2E9"/>
+    <path d="M49 22H38v5h6v3h-6v12h11v-5h-6v-2h6V22z" fill="#35C6D8"/>
+  </g>
+  <text x="88" y="35" fill="#F5F2E9" font-family="Space Grotesk, Arial, Helvetica, sans-serif" font-size="26" font-weight="700" letter-spacing="-0.5">Toufik Saghir</text>
+  <text x="88" y="57" fill="#B7BCC0" font-family="Arial, Helvetica, sans-serif" font-size="9" letter-spacing="2.2">IMPRESSION · COMMUNICATION VISUELLE</text>
+</svg>

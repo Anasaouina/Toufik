@@ -5,23 +5,22 @@ export type ProcessStep = {
 
 export const processSteps: ProcessStep[] = [
   {
-    title: 'Écoute & brief',
+    title: 'Vous nous expliquez',
     description:
-      'Vous décrivez le support, le format, la quantité et la date souhaitée.',
+      'Support, format, quantité et idée de projet.',
   },
   {
-    title: 'Conception & validation',
-    description:
-      'Nous préparons le visuel et validons ensemble les détails avant production.',
+    title: 'Nous préparons le devis',
+    description: 'Nous clarifions les détails du projet.',
   },
   {
-    title: 'Production',
+    title: 'Vous validez le visuel',
     description:
-      'Impression et fabrication selon le support choisi.',
+      'Nous créons ou adaptons le visuel, puis vous le confirmez.',
   },
   {
-    title: 'Pose & livraison',
+    title: 'Production et pose',
     description:
-      'Remise des supports ou pose sur site, selon le projet.',
+      'Impression, fabrication, livraison ou pose selon le projet.',
   },
 ];

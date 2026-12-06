@@ -2,24 +2,22 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Button from '../components/Button.astro';
 import CtaBand from '../components/CtaBand.astro';
+import Icon from '../components/Icon.astro';
 import PageHero from '../components/PageHero.astro';
 import SectionHeading from '../components/SectionHeading.astro';
 import ServiceGroup from '../components/ServiceGroup.astro';
+import SignMockup from '../components/SignMockup.astro';
 import { business } from '../data/site';
 import { serviceCategories } from '../data/services';
 
 const briefItems = [
   {
     title: 'Le support',
-    text: 'Bâche, vinyle, enseigne, véhicule, affiche, document imprimé…',
+    text: 'Bâche, vinyle, enseigne, véhicule, affiche ou document imprimé.',
   },
   {
-    title: 'Le format et les dimensions',
-    text: 'Les mesures exactes ou le format souhaité, si vous les connaissez.',
-  },
-  {
-    title: 'La quantité',
-    text: 'Le nombre d’exemplaires ou de supports à produire.',
+    title: 'Le format et la quantité',
+    text: 'Les dimensions et le nombre d’exemplaires, si vous les connaissez.',
   },
   {
     title: 'La date souhaitée',
@@ -33,23 +31,41 @@ const briefItems = [
 ---
 
 <BaseLayout
-  title="Services — Impression, enseigne et habillage | Toufik Saghir"
+  title="Services — Impression, signalétique et habillage | Toufik Saghir"
   description="Impression offset et grand format, bâche, vinyle, fabrication d’enseignes, pose de façade, habillage de voiture et conception publicitaire."
 >
   <PageHero
     eyebrow="Services"
-    title="Impression, signalétique et communication visuelle"
-    text="Huit prestations pour imprimer vos supports, fabriquer et poser vos enseignes, habiller vos véhicules et concevoir votre communication."
+    title="Des supports imprimés, fabriqués et posés."
+    text="Huit prestations organisées en quatre familles. Décrivez votre projet, nous préparons le devis."
   >
     <div class="page-hero__actions">
       <Button href={business.whatsapp.href} external icon="whatsapp">
-        Demander un devis
+        Parler de mon projet
       </Button>
       <Button href="/contact/" variant="secondary">
         Formulaire de devis
       </Button>
     </div>
   </PageHero>
+
+  <section class="section section--tight service-showcase">
+    <div class="container service-showcase__inner">
+      <div class="service-showcase__copy">
+        <p class="eyebrow">Signalétique</p>
+        <h2>Une enseigne se pense aussi en volume.</h2>
+        <p>
+          Enseigne, support de façade ou signalétique de point de vente : le
+          volume, les matériaux et la pose se préparent dès le brief.
+        </p>
+        <a class="text-link" href="/contact/">
+          Préparer un projet
+          <Icon name="arrow-right" size={16} />
+        </a>
+      </div>
+      <SignMockup />
+    </div>
+  </section>
 
   <section class="section section--tight">
     <div class="container">
@@ -59,11 +75,11 @@ const briefItems = [
     </div>
   </section>
 
-  <section class="section section--paper2">
+  <section class="section section--surface section--bordered">
     <div class="container">
       <SectionHeading
         eyebrow="Pour chiffrer"
-        title="Ce qu’il nous faut pour préparer un devis"
+        title="Ce qui aide à préparer un devis"
         text="Ces informations nous permettent de comprendre votre besoin et de vous répondre utilement."
       />
 
@@ -87,6 +103,40 @@ const briefItems = [
 </BaseLayout>
 
 <style>
+  .service-showcase {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .service-showcase__inner {
+    display: grid;
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: center;
+  }
+
+  .service-showcase__copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .service-showcase__copy h2 {
+    max-width: 18ch;
+    font-size: var(--step-3);
+    line-height: 0.98;
+    letter-spacing: -0.035em;
+  }
+
+  .service-showcase__copy p:not(.eyebrow) {
+    max-width: 36rem;
+    color: var(--text-muted);
+    font-size: var(--step-1);
+  }
+
+  .service-showcase__copy .text-link {
+    margin-top: 0.25rem;
+  }
+
   .brief-list {
     display: grid;
     gap: 1rem;
@@ -95,31 +145,36 @@ const briefItems = [
   .brief-list__item {
     display: flex;
     gap: 1rem;
-    padding: 1.15rem 1.25rem;
-    border: 1px solid var(--line);
-    background: var(--surface);
+    padding: 1.1rem 1.2rem;
+    border: 1px solid var(--border);
+    background: var(--surface-raised);
   }
 
   .brief-list__num {
     flex: none;
-    color: var(--numeral);
+    color: var(--cyan);
     font-family: var(--font-display);
-    font-size: 1.5rem;
+    font-size: 1.35rem;
     font-weight: 600;
     line-height: 1.1;
   }
 
   .brief-list__item h3 {
-    font-family: var(--font-display);
     font-size: 1.15rem;
-    line-height: 1.2;
-    letter-spacing: -0.01em;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
   }
 
   .brief-list__item p {
     margin-top: 0.25rem;
-    color: var(--ink-2);
+    color: var(--text-muted);
     font-size: 0.92rem;
+  }
+
+  @media (min-width: 800px) {
+    .service-showcase__inner {
+      grid-template-columns: 1fr 1fr;
+    }
   }
 
   @media (min-width: 640px) {
@@ -130,7 +185,7 @@ const briefItems = [
 
   @media (min-width: 1000px) {
     .brief-list {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(4, minmax(0, 1fr));
     }
   }
 </style>

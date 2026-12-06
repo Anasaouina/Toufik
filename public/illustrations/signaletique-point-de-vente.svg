@@ -1,33 +1,30 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
-  <rect width="800" height="600" fill="#f2ece1"/>
-  <rect x="60" y="60" width="680" height="480" fill="none" stroke="#d9d0c1" stroke-width="2"/>
-  <g stroke="#171512" stroke-width="3" fill="#faf7f1">
-    <rect x="120" y="120" width="560" height="90"/>
-    <rect x="120" y="250" width="560" height="90"/>
-    <rect x="120" y="380" width="560" height="90"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-labelledby="title desc">
+  <title id="title">Signalétique de point de vente — illustration</title>
+  <desc id="desc">Exemple de plaques et de repères pour un point de vente.</desc>
+  <rect width="800" height="600" fill="#1B1F23"/>
+  <rect x="1" y="1" width="798" height="598" fill="none" stroke="#363D42"/>
+  <g stroke="#B7BCC0" stroke-width="2" fill="none">
+    <path d="M32 52V32h20"/>
+    <path d="M768 52V32h-20"/>
+    <path d="M32 548v20h20"/>
+    <path d="M768 548v20h-20"/>
   </g>
-  <g>
-    <rect x="120" y="120" width="24" height="90" fill="#009fe3"/>
-    <rect x="120" y="250" width="24" height="90" fill="#e5007e"/>
-    <rect x="120" y="380" width="24" height="90" fill="#ffd500"/>
-  </g>
-  <g font-family="Georgia, serif" font-size="42" fill="#171512">
-    <text x="180" y="180">01</text>
-    <text x="180" y="310">02</text>
-    <text x="180" y="440">03</text>
-  </g>
-  <g fill="#171512">
-    <rect x="280" y="148" width="200" height="12"/>
-    <rect x="280" y="172" width="150" height="8"/>
-    <rect x="280" y="278" width="230" height="12"/>
-    <rect x="280" y="302" width="170" height="8"/>
-    <rect x="280" y="408" width="180" height="12"/>
-    <rect x="280" y="432" width="140" height="8"/>
-  </g>
-  <g fill="none" stroke="#171512" stroke-width="4">
-    <path d="M590 165 h60 m-18 -16 l18 16 l-18 16"/>
-    <path d="M590 295 h60 m-18 -16 l18 16 l-18 16"/>
-    <path d="M590 425 h60 m-18 -16 l18 16 l-18 16"/>
-  </g>
-  <text x="740" y="565" text-anchor="end" font-family="Arial, sans-serif" font-size="12" letter-spacing="2" fill="#b9ae9c">ILLUSTRATION</text>
+  <text x="48" y="48" font-family="Arial, Helvetica, sans-serif" font-size="11" letter-spacing="2" fill="#B7BCC0">ILLUSTRATION — EXEMPLE DE SUPPORT</text>
+
+  <rect x="140" y="112" width="520" height="104" fill="#252B30" stroke="#363D42"/>
+  <text x="176" y="180" font-family="Arial, Helvetica, sans-serif" font-size="36" font-weight="700" fill="#35C6D8">01</text>
+  <text x="248" y="178" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" letter-spacing="2" fill="#F5F2E9">ACCUEIL</text>
+  <rect x="612" y="146" width="24" height="36" fill="#35C6D8"/>
+
+  <rect x="160" y="248" width="520" height="104" fill="#252B30" stroke="#363D42"/>
+  <text x="196" y="316" font-family="Arial, Helvetica, sans-serif" font-size="36" font-weight="700" fill="#F04D9B">02</text>
+  <text x="268" y="314" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" letter-spacing="2" fill="#F5F2E9">ESPACE</text>
+  <rect x="632" y="282" width="24" height="36" fill="#F04D9B"/>
+
+  <rect x="180" y="384" width="520" height="104" fill="#252B30" stroke="#363D42"/>
+  <text x="216" y="452" font-family="Arial, Helvetica, sans-serif" font-size="36" font-weight="700" fill="#F3CC4E">03</text>
+  <text x="288" y="450" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" letter-spacing="2" fill="#F5F2E9">SORTIE</text>
+  <rect x="652" y="418" width="24" height="36" fill="#F3CC4E"/>
+
+  <text x="560" y="540" font-family="Arial, Helvetica, sans-serif" font-size="10" letter-spacing="2" fill="#B7BCC0">TOUFIK SAGHIR / STUDIO</text>
 </svg>

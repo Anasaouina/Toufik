@@ -34,7 +34,7 @@ const { item } = Astro.props;
   .work-card {
     display: flex;
     flex-direction: column;
-    border: 1px solid var(--line);
+    border: 1px solid var(--border);
     background: var(--surface);
     overflow: hidden;
     transition:
@@ -43,15 +43,16 @@ const { item } = Astro.props;
   }
 
   .work-card:hover {
-    border-color: var(--primary);
+    border-color: var(--cyan);
     transform: translateY(-2px);
   }
 
   .work-card__media {
     position: relative;
     aspect-ratio: 4 / 3;
-    background: var(--paper);
+    background: var(--surface-raised);
     overflow: hidden;
+    border-bottom: 1px solid var(--border);
   }
 
   .work-card__media img {
@@ -62,43 +63,48 @@ const { item } = Astro.props;
   }
 
   .work-card:hover .work-card__media img {
-    transform: scale(1.025);
+    transform: scale(1.02);
   }
 
   :global(.work-card__badge) {
     position: absolute;
     top: 0.75rem;
     left: 0.75rem;
+    max-width: calc(100% - 1.5rem);
   }
 
   .work-card__body {
     display: flex;
     flex-direction: column;
     gap: 0.35rem;
-    padding: 1.1rem 1.2rem 1.3rem;
+    padding: 1.1rem 1.2rem 1.25rem;
   }
 
   .work-card__cat {
-    color: var(--ink-3);
-    font-size: 0.68rem;
+    color: var(--text-muted);
+    font-family: var(--font-display);
+    font-size: 0.66rem;
     font-weight: 600;
     letter-spacing: 0.13em;
     text-transform: uppercase;
   }
 
   .work-card h3 {
-    font-family: var(--font-display);
-    font-size: 1.3rem;
-    line-height: 1.15;
-    letter-spacing: -0.01em;
+    font-size: 1.25rem;
+    line-height: 1.12;
+    letter-spacing: -0.02em;
   }
 
   .work-card__caption {
-    color: var(--ink-2);
+    color: var(--text-muted);
     font-size: 0.88rem;
   }
 
   @media (prefers-reduced-motion: reduce) {
+    .work-card:hover {
+      transform: none;
+    }
+
     .work-card:hover .work-card__media img {
       transform: none;
     }

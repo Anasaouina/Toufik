@@ -1,0 +1,214 @@
+---
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<div class:list={['proof', className]} aria-hidden="true">
+  <span class="proof__crop proof__crop--tl"></span>
+  <span class="proof__crop proof__crop--tr"></span>
+  <span class="proof__crop proof__crop--bl"></span>
+  <span class="proof__crop proof__crop--br"></span>
+
+  <div class="proof__sheet">
+    <div class="proof__top">
+      <span class="proof__label">Épreuve couleur</span>
+      <svg
+        class="proof__reg"
+        viewBox="0 0 40 40"
+        width="32"
+        height="32"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.4"
+      >
+        <circle cx="20" cy="20" r="8"></circle>
+        <path d="M20 4v32M4 20h32"></path>
+      </svg>
+    </div>
+
+    <div class="proof__body">
+      <p class="proof__kicker">IMPRESSION · SIGNALÉTIQUE</p>
+      <p class="proof__headline">
+        <span>Votre</span>
+        <span class="proof__accent">image</span>
+        <span>mérite</span>
+        <span class="proof__highlight">d’être vue.</span>
+      </p>
+      <div class="proof__bars">
+        <i></i><i></i><i></i>
+      </div>
+    </div>
+
+    <div class="proof__foot">
+      <span>TS / ÉPREUVE</span>
+      <span>TOUFIK SAGHIR</span>
+    </div>
+  </div>
+
+  <span class="proof__chip">Studio d’impression</span>
+</div>
+
+<style>
+  .proof {
+    position: relative;
+    width: 100%;
+    max-width: 430px;
+    min-width: 0;
+    padding: 14px;
+  }
+
+  .proof__sheet {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1rem;
+    aspect-ratio: 4 / 5;
+    padding: clamp(1.3rem, 3vw, 2rem);
+    border: 1px solid var(--border);
+    background: var(--surface);
+  }
+
+  .proof__crop {
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    border-color: var(--text-muted);
+    border-style: solid;
+  }
+
+  .proof__crop--tl {
+    top: 0;
+    left: 0;
+    border-width: 1px 0 0 1px;
+  }
+
+  .proof__crop--tr {
+    top: 0;
+    right: 0;
+    border-width: 1px 1px 0 0;
+  }
+
+  .proof__crop--bl {
+    bottom: 0;
+    left: 0;
+    border-width: 0 0 1px 1px;
+  }
+
+  .proof__crop--br {
+    right: 0;
+    bottom: 0;
+    border-width: 0 1px 1px 0;
+  }
+
+  .proof__top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .proof__label {
+    color: var(--text-muted);
+    font-family: var(--font-display);
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  .proof__reg {
+    color: var(--text-muted);
+  }
+
+  .proof__body {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+  }
+
+  .proof__kicker {
+    color: var(--text-muted);
+    font-family: var(--font-display);
+    font-size: 0.66rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+  }
+
+  .proof__headline {
+    display: flex;
+    flex-direction: column;
+    font-family: var(--font-display);
+    font-size: clamp(2.2rem, 5.5vw, 3.55rem);
+    font-weight: 700;
+    line-height: 0.9;
+    letter-spacing: -0.055em;
+  }
+
+  .proof__accent {
+    color: var(--cyan);
+  }
+
+  .proof__highlight {
+    color: var(--yellow);
+  }
+
+  .proof__bars {
+    display: flex;
+    gap: 0.35rem;
+  }
+
+  .proof__bars i {
+    width: 1.25rem;
+    height: 0.35rem;
+  }
+
+  .proof__bars i:nth-child(1) {
+    background: var(--cyan);
+  }
+
+  .proof__bars i:nth-child(2) {
+    background: var(--magenta);
+  }
+
+  .proof__bars i:nth-child(3) {
+    background: var(--yellow);
+  }
+
+  .proof__foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--border);
+    color: var(--text-muted);
+    font-family: var(--font-display);
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+  }
+
+  .proof__chip {
+    position: absolute;
+    right: 1.4rem;
+    bottom: 1.4rem;
+    padding: 0.45rem 0.65rem;
+    background: var(--cyan);
+    color: var(--on-accent);
+    font-family: var(--font-display);
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  @media (max-width: 420px) {
+    .proof__chip {
+      right: 1rem;
+      bottom: 1rem;
+    }
+  }
+</style>

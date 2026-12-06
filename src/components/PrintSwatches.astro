@@ -1,0 +1,101 @@
+---
+interface Props {
+  label?: string;
+  class?: string;
+}
+
+const {
+  label = 'CMJN / ÉPREUVE',
+  class: className,
+} = Astro.props;
+---
+
+<div class:list={['print-swatches', className]} aria-hidden="true">
+  <span class="print-swatches__rule"></span>
+  <span class="print-swatches__stack">
+    <i class="print-swatches__sheet print-swatches__sheet--cyan"></i>
+    <i class="print-swatches__sheet print-swatches__sheet--magenta"></i>
+    <i class="print-swatches__sheet print-swatches__sheet--yellow"></i>
+    <i class="print-swatches__sheet print-swatches__sheet--paper"></i>
+  </span>
+  <span class="print-swatches__label">{label}</span>
+  <span class="print-swatches__rule"></span>
+</div>
+
+<style>
+  .print-swatches {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    min-height: 58px;
+    padding-inline: var(--gutter);
+    color: var(--text-muted);
+  }
+
+  .print-swatches__rule {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .print-swatches__stack {
+    display: flex;
+    align-items: center;
+    gap: 0.38rem;
+    transform: rotateX(38deg) rotateZ(-8deg);
+    transform-style: preserve-3d;
+  }
+
+  .print-swatches__sheet {
+    display: block;
+    width: clamp(1.6rem, 3.5vw, 2.4rem);
+    height: clamp(0.42rem, 0.9vw, 0.62rem);
+    border: 1px solid rgba(0, 0, 0, 0.25);
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.28);
+  }
+
+  .print-swatches__sheet--cyan {
+    background: var(--cyan);
+    transform: translateZ(10px);
+  }
+
+  .print-swatches__sheet--magenta {
+    background: var(--magenta);
+    transform: translateZ(5px);
+  }
+
+  .print-swatches__sheet--yellow {
+    background: var(--yellow);
+  }
+
+  .print-swatches__sheet--paper {
+    background: var(--text);
+  }
+
+  .print-swatches__label {
+    flex: none;
+    font-family: var(--font-display);
+    font-size: 0.58rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    line-height: 1.2;
+    text-transform: uppercase;
+  }
+
+  @media (max-width: 480px) {
+    .print-swatches {
+      gap: 0.65rem;
+    }
+
+    .print-swatches__label {
+      font-size: 0.52rem;
+      letter-spacing: 0.13em;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .print-swatches__stack {
+      transform: none;
+    }
+  }
+</style>

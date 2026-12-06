@@ -6,7 +6,11 @@ import { loadEnv } from 'vite';
 // the sitemap and robots.txt. Host build environments can also provide it.
 const mode = process.env.NODE_ENV ?? 'production';
 const env = loadEnv(mode, process.cwd(), '');
-const siteUrl = (process.env.SITE_URL || env.SITE_URL || 'https://example.com').replace(/\/+$/, '');
+const siteUrl = (
+  process.env.SITE_URL ||
+  env.SITE_URL ||
+  'https://your-domain.com'
+).replace(/\/+$/, '');
 
 export default defineConfig({
   site: siteUrl,
@@ -14,6 +18,11 @@ export default defineConfig({
   trailingSlash: 'always',
   build: {
     format: 'directory',
+  },
+  vite: {
+    build: {
+      chunkSizeWarningLimit: 560,
+    },
   },
   integrations: [
     sitemap({

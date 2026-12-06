@@ -1,0 +1,134 @@
+---
+import PrintProof from './PrintProof.astro';
+
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<div class:list={['hero-scene', className]} data-hero-scene>
+  <div class="hero-scene__fallback" data-hero-fallback>
+    <PrintProof />
+  </div>
+  <canvas
+    class="hero-scene__canvas"
+    data-hero-canvas
+    aria-hidden="true"
+  ></canvas>
+</div>
+
+<script>
+  const host = document.querySelector<HTMLElement>('[data-hero-scene]');
+
+  if (host) {
+    const canvas = host.querySelector<HTMLCanvasElement>('[data-hero-canvas]');
+    const reducedMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)',
+    ).matches;
+    const compact = window.matchMedia('(max-width: 720px)').matches;
+
+    const supportsWebGL = (() => {
+      try {
+        const probe = document.createElement('canvas');
+        return Boolean(
+          window.WebGLRenderingContext &&
+            (probe.getContext('webgl2') || probe.getContext('webgl')),
+        );
+      } catch {
+        return false;
+      }
+    })();
+
+    const loadScene = async () => {
+      if (!canvas || !supportsWebGL) return;
+
+      try {
+        const { initHeroScene } = await import('../lib/heroScene');
+        const cleanup = await initHeroScene({
+          canvas,
+          host,
+          compact,
+          reducedMotion,
+          onReady: () => {
+            host.dataset.ready = 'true';
+          },
+          onFail: () => {
+            host.dataset.ready = 'false';
+          },
+        });
+
+        if (cleanup) {
+          window.addEventListener('pagehide', cleanup, { once: true });
+        }
+      } catch (error) {
+        host.dataset.ready = 'false';
+        console.warn('Hero 3D scene failed to load.', error);
+      }
+    };
+
+    const idle = window.requestIdleCallback?.bind(window);
+    if (idle) {
+      idle(() => loadScene(), { timeout: 1400 });
+    } else {
+      window.setTimeout(loadScene, 220);
+    }
+  }
+</script>
+
+<style>
+  .hero-scene {
+    position: relative;
+    width: min(100%, 560px);
+    min-height: 480px;
+    aspect-ratio: 4 / 5;
+    margin-inline: auto;
+    isolation: isolate;
+  }
+
+  .hero-scene__fallback {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    transition: opacity 0.5s var(--ease);
+  }
+
+  .hero-scene__canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 0.7s var(--ease);
+  }
+
+  .hero-scene[data-ready='true'] .hero-scene__canvas {
+    opacity: 1;
+  }
+
+  .hero-scene[data-ready='true'] .hero-scene__fallback {
+    opacity: 0;
+  }
+
+  @media (max-width: 720px) {
+    .hero-scene {
+      width: min(100%, 430px);
+      min-height: 420px;
+    }
+  }
+
+  @media (max-width: 420px) {
+    .hero-scene {
+      min-height: 380px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-scene__fallback,
+    .hero-scene__canvas {
+      transition: none;
+    }
+  }
+</style>

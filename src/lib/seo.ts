@@ -13,12 +13,21 @@ export function buildProfessionalServiceJsonLd(siteUrl: string) {
   return {
     '@context': 'https://schema.org',
     '@type': 'ProfessionalService',
-    name: business.name,
+    name: 'Toufik Saghir — Impression & communication visuelle',
     description: business.description,
     url: siteUrl,
     image: `${siteUrl}/og-image.png`,
+    logo: `${siteUrl}/logo-icon.svg`,
     telephone: business.phone.e164,
     email: business.email.address,
+    contactPoint: [
+      {
+        '@type': 'ContactPoint',
+        telephone: business.phone.e164,
+        contactType: 'customer service',
+        availableLanguage: ['fr'],
+      },
+    ],
     makesOffer: allServices.map((service) => ({
       '@type': 'Offer',
       itemOffered: {

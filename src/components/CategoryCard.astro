@@ -11,7 +11,14 @@ const { category, index } = Astro.props;
 const number = String(index + 1).padStart(2, '0');
 ---
 
-<a class="category-card" href={`/services/#${category.id}`}>
+<a
+  class:list={[
+    'category-card',
+    `category-card--${category.accent}`,
+  ]}
+  href={`/services/#${category.id}`}
+>
+  <span class="category-card__accent" aria-hidden="true"></span>
   <div class="category-card__top">
     <span class="category-card__num" aria-hidden="true">{number}</span>
     <h3>{category.title}</h3>
@@ -23,27 +30,42 @@ const number = String(index + 1).padStart(2, '0');
     ))}
   </ul>
   <span class="category-card__link">
-    Découvrir
+    Voir les prestations
     <Icon name="arrow-right" size={16} />
   </span>
 </a>
 
 <style>
   .category-card {
+    --accent: var(--cyan);
     display: flex;
     flex-direction: column;
     gap: 0.9rem;
-    padding: clamp(1.4rem, 3vw, 2.1rem);
-    border: 1px solid var(--line);
+    padding: clamp(1.35rem, 3vw, 2rem);
+    border: 1px solid var(--border);
     background: var(--surface);
     transition:
       border-color var(--dur) var(--ease),
       transform var(--dur) var(--ease);
   }
 
+  .category-card--magenta {
+    --accent: var(--magenta);
+  }
+
+  .category-card--yellow {
+    --accent: var(--yellow);
+  }
+
   .category-card:hover {
-    border-color: var(--primary);
+    border-color: var(--accent);
     transform: translateY(-2px);
+  }
+
+  .category-card__accent {
+    width: 2.25rem;
+    height: 0.25rem;
+    background: var(--accent);
   }
 
   .category-card__top {
@@ -53,22 +75,21 @@ const number = String(index + 1).padStart(2, '0');
   }
 
   .category-card__num {
-    color: var(--numeral);
+    color: var(--text-muted);
     font-family: var(--font-display);
-    font-size: 1.5rem;
+    font-size: 1.35rem;
     font-weight: 600;
     line-height: 1;
   }
 
   .category-card h3 {
-    font-family: var(--font-display);
     font-size: var(--step-2);
-    line-height: 1.1;
-    letter-spacing: -0.015em;
+    line-height: 1.05;
+    letter-spacing: -0.025em;
   }
 
   .category-card__summary {
-    color: var(--ink-2);
+    color: var(--text-muted);
     font-size: 0.95rem;
   }
 
@@ -81,13 +102,20 @@ const number = String(index + 1).padStart(2, '0');
     align-items: center;
     gap: 0.35rem;
     margin-top: 0.2rem;
-    color: var(--primary);
-    font-size: 0.88rem;
+    color: var(--cyan);
+    font-family: var(--font-display);
+    font-size: 0.86rem;
     font-weight: 600;
   }
 
   .category-card:hover .category-card__link {
     text-decoration: underline;
     text-underline-offset: 0.2em;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .category-card:hover {
+      transform: none;
+    }
   }
 </style>

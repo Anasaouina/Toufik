@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Button from '../components/Button.astro';
 import CtaBand from '../components/CtaBand.astro';
+import LayerStack from '../components/LayerStack.astro';
 import PageHero from '../components/PageHero.astro';
 import WorkCard from '../components/WorkCard.astro';
 import { business } from '../data/site';
@@ -9,17 +10,17 @@ import { realisations } from '../data/realisations';
 ---
 
 <BaseLayout
-  title="Réalisations (illustrations) | Toufik Saghir"
+  title="Supports — illustrations | Toufik Saghir"
   description="Galerie illustrative de supports imprimés, d’enseignes et d’habillage de véhicule. Les photos de projets réels seront ajoutées dès qu’elles seront disponibles."
 >
   <PageHero
-    eyebrow="Réalisations"
-    title="Un aperçu de nos supports"
-    text="Cette galerie présente des illustrations de démonstration. Les photos de projets réels seront ajoutées dès qu’elles seront disponibles."
+    eyebrow="Supports"
+    title="Des supports pensés pour être vus."
+    text="Une sélection d’illustrations de supports. Aucune photo de projet client n’est présentée ici."
   >
     <div class="page-hero__actions">
       <Button href={business.whatsapp.href} external icon="whatsapp">
-        Parler de votre projet
+        Parler de mon projet
       </Button>
       <Button href="/contact/" variant="secondary">
         Formulaire de devis
@@ -29,13 +30,16 @@ import { realisations } from '../data/realisations';
 
   <section class="section section--tight">
     <div class="container">
-      <div class="notice gallery-notice">
-        <p>
-          <strong>Galerie illustrative.</strong> Aucun projet client n’est
-          présenté ici. Chaque visuel est une illustration créée pour montrer
-          le type de support réalisé. Les photos de projets réels remplaceront
-          ces illustrations.
-        </p>
+      <div class="gallery-intro">
+        <div class="notice gallery-notice">
+          <p>
+            <strong>Illustrations — exemples de support.</strong> Chaque visuel
+            est une illustration créée pour montrer un type de support. Aucune
+            photo de projet client n’est présentée. Les photos réelles
+            remplaceront ces illustrations dès qu’elles seront disponibles.
+          </p>
+        </div>
+        <LayerStack />
       </div>
 
       <div class="gallery-grid">
@@ -47,19 +51,37 @@ import { realisations } from '../data/realisations';
   </section>
 
   <CtaBand
-    title="Un projet similaire à réaliser&#160;?"
+    title={`Un support à imaginer\u00A0?`}
     text="Envoyez-nous vos dimensions, votre quantité et votre date souhaitée. Nous préparons votre devis par WhatsApp, téléphone ou e-mail."
   />
 </BaseLayout>
 
 <style>
-  .gallery-notice {
+  .gallery-intro {
+    display: grid;
+    gap: 1.5rem;
+    align-items: center;
     margin-bottom: 1.75rem;
+    border-block: 1px solid var(--border);
+  }
+
+  .gallery-notice {
+    margin-block: 1.5rem;
   }
 
   .gallery-grid {
     display: grid;
     gap: 1rem;
+  }
+
+  @media (min-width: 800px) {
+    .gallery-intro {
+      grid-template-columns: 1fr 0.9fr;
+    }
+
+    .gallery-notice {
+      margin-block: 2rem;
+    }
   }
 
   @media (min-width: 640px) {

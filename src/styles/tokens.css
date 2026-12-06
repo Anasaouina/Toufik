@@ -1,42 +1,41 @@
 :root {
-  /* Paper & ink */
-  --paper: #f6f3ea;
-  --surface: #fffdf8;
-  --paper-2: var(--surface);
-  --paper-3: var(--surface);
-  --ink: #18191b;
-  --ink-2: #66645e;
-  --ink-3: #66645e;
-  --line: #d9d5cb;
-  --line-strong: var(--line);
-  --numeral: var(--ink-2);
+  color-scheme: dark;
 
-  /* Accents */
-  --primary: #2149d8;
-  --on-primary: var(--surface);
-  --cyan: #08a6c8;
-  --magenta: #d62f7d;
-  --yellow: #f0c644;
+  /* Dark print studio palette */
+  --bg: #111315;
+  --surface: #1b1f23;
+  --surface-raised: #252b30;
+  --text: #f5f2e9;
+  --text-muted: #b7bcc0;
+  --border: #363d42;
+  --control-border: #7c8388;
+  --control-border: color-mix(in srgb, var(--text-muted) 56%, var(--border));
+
+  /* Print accents */
+  --cyan: #35c6d8;
+  --magenta: #f04d9b;
+  --yellow: #f3cc4e;
+  --on-accent: #111315;
 
   /* Focus & feedback */
-  --focus: var(--primary);
-  --focus-inverse: var(--yellow);
+  --focus: var(--cyan);
+  --focus-dark: #111315;
   --error: var(--magenta);
 
   /* Type */
-  --font-display: 'Fraunces Variable', Georgia, serif;
-  --font-body: 'DM Sans Variable', Arial, sans-serif;
+  --font-display: 'Space Grotesk Variable', 'Space Grotesk', Arial, sans-serif;
+  --font-body: 'DM Sans Variable', 'DM Sans', Arial, sans-serif;
 
-  --step--1: clamp(0.82rem, 0.8rem + 0.1vw, 0.9rem);
+  --step--1: clamp(0.78rem, 0.76rem + 0.1vw, 0.86rem);
   --step-0: clamp(1rem, 0.97rem + 0.15vw, 1.08rem);
-  --step-1: clamp(1.1rem, 1.04rem + 0.3vw, 1.25rem);
-  --step-2: clamp(1.3rem, 1.18rem + 0.6vw, 1.6rem);
-  --step-3: clamp(1.6rem, 1.35rem + 1.2vw, 2.15rem);
-  --step-4: clamp(2rem, 1.55rem + 2.2vw, 3.25rem);
-  --step-5: clamp(2.5rem, 1.6rem + 4.2vw, 5rem);
+  --step-1: clamp(1.08rem, 1.02rem + 0.3vw, 1.22rem);
+  --step-2: clamp(1.28rem, 1.15rem + 0.6vw, 1.6rem);
+  --step-3: clamp(1.55rem, 1.3rem + 1.1vw, 2.1rem);
+  --step-4: clamp(1.95rem, 1.45rem + 2.1vw, 3.15rem);
+  --step-5: clamp(2.55rem, 1.55rem + 4.2vw, 5.2rem);
 
   /* Layout */
-  --max: 76rem;
+  --max: 78rem;
   --gutter: clamp(1.25rem, 4vw, 3.5rem);
   --radius: 2px;
 

@@ -1,21 +1,26 @@
 # Toufik Saghir — Site vitrine
 
-Static French brochure site for Toufik Saghir, impression & communication visuelle. Built with Astro, TypeScript, self-hosted fonts, and no client-side framework.
+Site vitrine français pour Toufik Saghir, impression & communication visuelle. Identité « Dark Print Studio » : surfaces charbon, typographie à fort contraste, accents d’impression et compositions graphiques sobres.
+
+Construit avec Astro, TypeScript strict, CSS léger et polices auto-hébergées. Aucun framework client, aucun serveur, aucune base de données, aucun cookie et aucun outil d’analyse.
 
 ## Stack
 
-- Astro 7.x with static output
-- TypeScript strict mode
+- Astro 7.x, sortie statique
+- TypeScript strict
 - `@astrojs/sitemap`
-- Fontsource Fraunces and DM Sans
-- Sharp only for regenerating the Open Graph image
+- Three.js pour la scène 3D décorative du hero, chargée à la demande
+- Space Grotesk pour les titres, la navigation, les libellés et les boutons
+- DM Sans pour le corps de texte et les formulaires
+- Fontsource pour les fichiers de police locaux
+- Sharp pour régénérer l’image Open Graph et l’icône Apple
 
-## Requirements
+## Prérequis
 
-- Node.js >= 22.23.4 (tested with 24.11.0)
+- Node.js >= 22.23.4
 - npm
 
-## Getting started
+## Installation et aperçu local
 
 ```bash
 npm install
@@ -23,104 +28,145 @@ copy .env.example .env
 npm run dev
 ```
 
-On macOS or Linux, use `cp .env.example .env` instead of `copy`.
+Sur macOS ou Linux, utilisez `cp .env.example .env` à la place de `copy`.
 
-Set `SITE_URL` in `.env` to the production origin, without a trailing slash:
+Le site est alors disponible sur `http://localhost:4321/`.
+
+## Configurer `SITE_URL`
+
+Dans `.env`, remplacez le domaine fictif :
 
 ```env
-SITE_URL=https://toufiksaghir.ma
+SITE_URL=https://your-domain.com
 ```
 
-`SITE_URL` is used for canonical URLs, Open Graph and Twitter metadata, JSON-LD, the sitemap, and `robots.txt`. The default `https://example.com` is a placeholder and must be replaced before a production build. Host build environments can also provide `SITE_URL` directly.
+`SITE_URL` est chargé explicitement dans `astro.config.mjs` avec `loadEnv` de Vite. Il sert aux URL canoniques, aux métadonnées Open Graph, au JSON-LD, au sitemap et à `robots.txt`. Sans valeur réelle, le site se construit avec le placeholder `https://your-domain.com`.
+
+Le fichier `.env` est ignoré par Git. `.env.example` est versionné.
 
 ## Scripts
 
-| Command | Description |
+| Commande | Description |
 | --- | --- |
-| `npm run dev` | Start the local development server |
-| `npm run build` | Build the static site into `dist/` |
-| `npm run preview` | Preview the built site locally |
-| `npm run check` | Run Astro's TypeScript and template diagnostics |
-| `npm run og` | Regenerate `public/og-image.png` with Sharp |
+| `npm run dev` | Lance le serveur de développement |
+| `npm run build` | Génère le site statique dans `dist/` |
+| `npm run preview` | Prévisualise le build local |
+| `npm run check` | Vérifie TypeScript et les templates Astro |
+| `npm run og` | Régénère `public/og-image.png` et `public/apple-touch-icon.png` |
 
-## Project structure
+## Pages
+
+- `/` — accueil
+- `/services/` — huit prestations, quatre familles
+- `/realisations/` — supports et illustrations
+- `/contact/` — contact et préparation de devis
+- `/404.html` — page introuvable
+
+## Structure
 
 ```text
 src/
-  components/       UI components, form, header, footer, cards
-  data/             Business facts, services, process, gallery entries
-  layouts/          Base layout with metadata, fonts, JSON-LD
-  lib/              Quote message builders and SEO helpers
-  pages/            Home, services, realisations, contact, 404, robots
-  styles/           Design tokens and global styles
+  components/       Header, footer, logo, cartes, processus, formulaire, 3D
+  data/             Faits de l’entreprise, services, processus, galerie
+  layouts/          Métadonnées, polices, JSON-LD
+  lib/              Message de devis, SEO et scène 3D
+  pages/            Accueil, services, supports, contact, 404, robots
+  styles/           Tokens et styles globaux
 public/
-  illustrations/    Labeled SVG mockups for the current gallery
+  illustrations/    Illustrations SVG étiquetées
+  logo-icon.svg
+  logo-horizontal.svg
   favicon.svg
   og-image.png
+  apple-touch-icon.png
 scripts/
-  generate-og.mjs   Open Graph image generator
+  generate-og.mjs   Image Open Graph et icône Apple
 ```
 
-## Editing content
+## Scène 3D du hero
 
-- Business facts: `src/data/site.ts`
-- Services: `src/data/services.ts`
-- Process steps: `src/data/process.ts`
-- Gallery entries: `src/data/realisations.ts`
-- Page copy: `src/pages/*.astro`
-- Form behaviour: `src/lib/quote.ts` and `src/components/QuoteForm.astro`
-- Metadata and JSON-LD: `src/layouts/BaseLayout.astro` and `src/lib/seo.ts`
+La composition du hero est une scène Three.js légère construite uniquement avec des formes simples et des textures générées localement dans un canvas : piles d’affiches, carte imprimée, panneau d’enseigne et rouleau de vinyle.
 
-Only include confirmed facts. The current content intentionally omits address, opening hours, prices, testimonials, client names, statistics, guarantees, and claims about completed projects.
+- Le module `src/lib/heroScene.ts` est importé dynamiquement après le chargement de la page, lorsque le navigateur est inactif. Le texte, les boutons et le contenu principal ne dépendent pas de Three.js.
+- Aucun modèle 3D externe, asset distant, chargeur ou texture distante n’est utilisé.
+- Si WebGL est indisponible ou si le module échoue, l’épreuve imprimée statique de `PrintProof.astro` reste affichée.
+- `prefers-reduced-motion` rend une scène statique, sans boucle d’animation ni réaction au pointeur.
+- Sur mobile, la scène réduit le nombre de feuilles, les segments du rouleau, la résolution de rendu et les ombres. L’animation est mise en pause quand le hero n’est plus visible ou quand l’onglet est masqué.
+- La scène est purement décorative (`aria-hidden`) ; toutes les informations importantes restent dans le HTML.
 
-## Replacing the gallery illustrations
+Les autres détails de profondeur sont volontairement légers et en CSS :
 
-The gallery currently uses labeled SVG mockups in `public/illustrations/`, and each entry in `src/data/realisations.ts` has `isIllustration: true`. To use real photos:
+- `SignMockup.astro` pour l’enseigne en volume de la page Services ;
+- `LayerStack.astro` pour la pile de supports de la galerie ;
+- `PrintSwatches.astro` pour les transitions en forme de feuilles imprimées.
 
-1. Add images under `public/realisations/` (recommended 4:3, around 1200x900, WebP or JPEG).
-2. Update `image`, `alt`, and `caption` in `src/data/realisations.ts`.
-3. Set `isIllustration: false` so the illustration badge disappears.
+## Modifier le contenu
 
-Keep captions factual and do not imply a project was completed unless it was.
+- Coordonnées et navigation : `src/data/site.ts`
+- Services et catégories : `src/data/services.ts`
+- Étapes du processus : `src/data/process.ts`
+- Galerie : `src/data/realisations.ts`
+- Textes des pages : `src/pages/*.astro`
+- Formulaire : `src/components/QuoteForm.astro` et `src/lib/quote.ts`
+- Logo et variantes : `src/components/Logo.astro`, `public/logo-icon.svg`, `public/logo-horizontal.svg`
 
-## Quote form
+Ne publiez que des informations confirmées. Le site omet volontairement l’adresse, les horaires, les prix, les témoignages, les noms de clients, les statistiques, les garanties et les promesses de délai.
 
-The form is client-side only. It validates required fields, builds a prefilled WhatsApp message, and offers an email alternative via `mailto:`. No data is stored, sent to a server, or tracked; there are no analytics or cookies. If a backend is added later, update the privacy note in `src/pages/contact.astro` and the form copy in `src/components/QuoteForm.astro`.
+## Remplacer les illustrations
 
-## Build and preview
+La galerie utilise des illustrations SVG locales. Chaque entrée de `src/data/realisations.ts` a `isIllustration: true` et le badge « Illustration — exemple de support » est affiché.
+
+Pour utiliser des photos réelles :
+
+1. Déposer les images dans `public/images/realisations/` (idéalement 4:3, WebP ou JPEG).
+2. Mettre à jour `image`, `width`, `height` et `alt` dans `src/data/realisations.ts`.
+3. Passer `isIllustration` à `false` pour retirer le badge.
+
+Ne présentez jamais une illustration ou une image générée comme un projet client réel.
+
+## Formulaire de devis
+
+Le formulaire est uniquement côté navigateur :
+
+- validation du nom, du téléphone et de la description ;
+- service, format/quantité et date souhaitée facultatifs ;
+- préparation d’un message WhatsApp prérempli vers `+212632329141` ;
+- ouverture dans un nouvel onglet, avec lien direct de secours si l’onglet est bloqué ;
+- alternative e-mail via `mailto:` ;
+- aucune donnée n’est stockée ni envoyée par le site ;
+- aucun faux état de succès n’est affiché.
+
+## Build et déploiement
 
 ```bash
 npm run build
 npm run preview
 ```
 
-The static output is written to `dist/`. Run `npm run check` after content or code changes.
+Le dossier `dist/` contient des fichiers statiques déployables tels quels.
 
-## Deployment
+Avant un build de production :
 
-Deploy the contents of `dist/` to any static host, such as Netlify, Vercel, Cloudflare Pages, GitHub Pages, or cPanel.
+1. Renseigner le vrai `SITE_URL` dans `.env` ou dans les variables d’environnement de l’hébergeur.
+2. Lancer `npm run build`.
+3. Publier le contenu de `dist/`.
+4. Configurer l’hébergeur pour servir `404.html` sur les chemins inconnus.
 
-Before building for production:
+Le site utilise des URL avec slash final (`/services/`). Conservez ce comportement lors du déploiement.
 
-1. Set `SITE_URL` to the real domain in the host environment or in `.env`.
-2. Build with `npm run build`.
-3. Publish the contents of `dist/`.
-4. Ensure the host serves `404.html` for unknown paths.
+## Accessibilité et SEO
 
-The site uses trailing slashes (`/services/`), so keep directory-style URLs.
+- Un seul H1 par page, repères sémantiques et lien d’évitement.
+- Focus clavier visible, navigation mobile accessible, respect de `prefers-reduced-motion`.
+- Champs de formulaire étiquetés, erreurs reliées aux champs et validation utile.
+- Métadonnées françaises uniques, URL canoniques, Open Graph, Twitter Card, JSON-LD, sitemap et `robots.txt`.
+- JSON-LD limité aux faits vérifiés : nom, description, URL, téléphone, e-mail, logo et services. Aucune adresse, aucun horaire, aucune zone de service.
+- Images locales, dimensions responsives et chargement différé sous la ligne de flottaison.
 
-## Accessibility and SEO
+## Avant la mise en ligne
 
-- Skip link, visible keyboard focus styles, and reduced-motion support.
-- Verified with axe-core against WCAG 2.1 A/AA on all pages at desktop and mobile widths.
-- Per-page French metadata, canonical URLs, Open Graph and Twitter tags, JSON-LD, sitemap, and robots.
-- `404.html` is excluded from the sitemap.
-
-## Before launch
-
-- [ ] Replace `SITE_URL=https://example.com` with the real domain.
-- [ ] Confirm the business name spelling, phone, WhatsApp, and email.
-- [ ] Add real project photos and set `isIllustration: false`.
-- [ ] Add the logo if available; the current mark is typographic.
-- [ ] Add address, hours, or service area only if confirmed.
-- [ ] Link the Google Business Profile if one exists.
+- [ ] Remplacer `SITE_URL=https://your-domain.com` par le domaine réel.
+- [ ] Vérifier le nom, le téléphone, le WhatsApp et l’e-mail.
+- [ ] Ajouter des photos de projets réels et passer `isIllustration` à `false`.
+- [ ] Ajouter une adresse, des horaires ou une zone d’intervention uniquement s’ils sont confirmés.
+- [ ] Vérifier le rendu sur les hébergeurs et appareils cibles.

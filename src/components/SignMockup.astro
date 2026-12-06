@@ -1,0 +1,236 @@
+---
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<div class:list={['sign-stage', className]} aria-hidden="true">
+  <div class="sign-stage__scene">
+    <span class="sign-stage__crop sign-stage__crop--tl"></span>
+    <span class="sign-stage__crop sign-stage__crop--tr"></span>
+    <span class="sign-stage__crop sign-stage__crop--bl"></span>
+    <span class="sign-stage__crop sign-stage__crop--br"></span>
+
+    <div class="sign-stage__back"></div>
+
+    <div class="sign-stage__panel">
+      <div class="sign-stage__top">
+        <span class="sign-stage__eyebrow">SIGNALÉTIQUE</span>
+        <span class="sign-stage__spec">ÉPREUVE 03</span>
+      </div>
+
+      <strong class="sign-stage__title">ENSEIGNE<br />&amp; POSE</strong>
+
+      <div class="sign-stage__bottom">
+        <span class="sign-stage__meta">FABRICATION · POSE DE FAÇADE</span>
+        <span class="sign-stage__dots">
+          <i></i><i></i><i></i>
+        </span>
+      </div>
+
+      <span class="sign-stage__mark">TS</span>
+    </div>
+
+    <div class="sign-stage__stand"></div>
+    <span class="sign-stage__shadow"></span>
+  </div>
+</div>
+
+<style>
+  .sign-stage {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-height: 320px;
+    padding: clamp(1.5rem, 4vw, 3rem);
+    perspective: 900px;
+    overflow: hidden;
+  }
+
+  .sign-stage__scene {
+    position: relative;
+    width: min(84%, 420px);
+    aspect-ratio: 16 / 10;
+    transform-style: preserve-3d;
+    transform: rotateY(-17deg) rotateX(8deg);
+  }
+
+  .sign-stage__back {
+    position: absolute;
+    inset: 12px -18px -18px 12px;
+    border: 1px solid var(--border);
+    background: #0b0d0e;
+    transform: translateZ(-30px);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
+  }
+
+  .sign-stage__panel {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 0.6rem;
+    padding: clamp(1rem, 2.4vw, 1.45rem);
+    border: 2px solid var(--text);
+    background: var(--cyan);
+    color: var(--on-accent);
+    transform: translateZ(26px);
+    box-shadow:
+      inset 0 0 0 7px var(--bg),
+      0 26px 54px rgba(0, 0, 0, 0.46);
+  }
+
+  .sign-stage__top,
+  .sign-stage__bottom {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .sign-stage__bottom {
+    padding-right: 3.4rem;
+  }
+
+  .sign-stage__eyebrow,
+  .sign-stage__spec,
+  .sign-stage__meta {
+    font-family: var(--font-display);
+    font-size: 0.58rem;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .sign-stage__spec,
+  .sign-stage__meta {
+    color: var(--bg);
+    font-weight: 600;
+  }
+
+  .sign-stage__title {
+    position: relative;
+    z-index: 1;
+    max-width: 8ch;
+    font-family: var(--font-display);
+    font-size: clamp(1.8rem, 4.2vw, 3.35rem);
+    font-weight: 700;
+    line-height: 0.9;
+    letter-spacing: -0.055em;
+  }
+
+  .sign-stage__mark {
+    position: absolute;
+    right: 1rem;
+    bottom: 1rem;
+    padding: 0.18rem 0.34rem 0.24rem;
+    background: var(--yellow);
+    color: var(--bg);
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4.2vw, 3.2rem);
+    font-weight: 700;
+    line-height: 0.8;
+    letter-spacing: -0.08em;
+  }
+
+  .sign-stage__dots {
+    display: flex;
+    gap: 0.28rem;
+  }
+
+  .sign-stage__dots i {
+    width: 0.42rem;
+    height: 0.42rem;
+    background: var(--bg);
+  }
+
+  .sign-stage__dots i:nth-child(2) {
+    background: var(--magenta);
+  }
+
+  .sign-stage__dots i:nth-child(3) {
+    background: var(--yellow);
+  }
+
+  .sign-stage__stand {
+    position: absolute;
+    left: 18%;
+    right: 18%;
+    bottom: -30px;
+    height: 16px;
+    border: 1px solid var(--border);
+    background: #0b0d0e;
+    transform: translateZ(-18px);
+    box-shadow: 0 18px 24px rgba(0, 0, 0, 0.44);
+  }
+
+  .sign-stage__shadow {
+    position: absolute;
+    right: 2%;
+    bottom: -42px;
+    left: 2%;
+    height: 30px;
+    background: radial-gradient(
+      ellipse at center,
+      rgba(0, 0, 0, 0.5),
+      transparent 70%
+    );
+    transform: translateZ(-36px);
+  }
+
+  .sign-stage__crop {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    border-color: var(--text-muted);
+    border-style: solid;
+    opacity: 0.7;
+  }
+
+  .sign-stage__crop--tl {
+    top: -22px;
+    left: -22px;
+    border-width: 1px 0 0 1px;
+  }
+
+  .sign-stage__crop--tr {
+    top: -22px;
+    right: -22px;
+    border-width: 1px 1px 0 0;
+  }
+
+  .sign-stage__crop--bl {
+    bottom: -44px;
+    left: -22px;
+    border-width: 0 0 1px 1px;
+  }
+
+  .sign-stage__crop--br {
+    right: -22px;
+    bottom: -44px;
+    border-width: 0 1px 1px 0;
+  }
+
+  @media (max-width: 640px) {
+    .sign-stage {
+      min-height: 280px;
+      padding-inline: 1.25rem;
+    }
+
+    .sign-stage__scene {
+      width: min(88%, 360px);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sign-stage__scene {
+      transform: rotateY(-11deg) rotateX(5deg);
+    }
+  }
+</style>

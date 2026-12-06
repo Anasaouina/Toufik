@@ -1,21 +1,25 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
-  <rect width="800" height="600" fill="#f2ece1"/>
-  <rect x="60" y="60" width="680" height="480" fill="none" stroke="#d9d0c1" stroke-width="2"/>
-  <line x1="60" y1="455" x2="740" y2="455" stroke="#c9bfae" stroke-width="3"/>
-  <rect x="140" y="300" width="410" height="110" rx="10" fill="#faf7f1" stroke="#171512" stroke-width="4"/>
-  <path d="M550 300 h48 l42 46 v64 h-90 z" fill="#faf7f1" stroke="#171512" stroke-width="4"/>
-  <path d="M562 312 h30 l28 30 h-58 z" fill="#cfe9f5" stroke="#171512" stroke-width="3"/>
-  <rect x="175" y="325" width="26" height="60" fill="#009fe3"/>
-  <circle cx="240" cy="355" r="24" fill="#e5007e"/>
-  <rect x="285" y="325" width="70" height="60" fill="#ffd500"/>
-  <g fill="#171512">
-    <rect x="380" y="332" width="120" height="9"/>
-    <rect x="380" y="350" width="96" height="7"/>
-    <rect x="380" y="364" width="110" height="7"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-labelledby="title desc">
+  <title id="title">Habillage de véhicule — illustration</title>
+  <desc id="desc">Exemple de marquage pour un véhicule professionnel.</desc>
+  <rect width="800" height="600" fill="#1B1F23"/>
+  <rect x="1" y="1" width="798" height="598" fill="none" stroke="#363D42"/>
+  <g stroke="#B7BCC0" stroke-width="2" fill="none">
+    <path d="M32 52V32h20"/>
+    <path d="M768 52V32h-20"/>
+    <path d="M32 548v20h20"/>
+    <path d="M768 548v20h-20"/>
   </g>
-  <circle cx="235" cy="420" r="34" fill="#171512"/>
-  <circle cx="235" cy="420" r="14" fill="#faf7f1"/>
-  <circle cx="555" cy="420" r="34" fill="#171512"/>
-  <circle cx="555" cy="420" r="14" fill="#faf7f1"/>
-  <text x="740" y="565" text-anchor="end" font-family="Arial, sans-serif" font-size="12" letter-spacing="2" fill="#b9ae9c">ILLUSTRATION</text>
+  <text x="48" y="48" font-family="Arial, Helvetica, sans-serif" font-size="11" letter-spacing="2" fill="#B7BCC0">ILLUSTRATION — EXEMPLE DE SUPPORT</text>
+
+  <rect x="120" y="250" width="560" height="176" rx="24" fill="#252B30" stroke="#363D42"/>
+  <path d="M620 270h48l52 58v98h-100z" fill="#1B1F23" stroke="#363D42"/>
+  <path d="M180 300h304l-44 82H180z" fill="#35C6D8"/>
+  <text x="204" y="350" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" letter-spacing="2" fill="#111315">VOTRE MESSAGE</text>
+  <rect x="180" y="386" width="390" height="14" fill="#F04D9B"/>
+  <circle cx="662" cy="318" r="13" fill="#F3CC4E"/>
+  <circle cx="242" cy="430" r="38" fill="#111315" stroke="#B7BCC0" stroke-width="8"/>
+  <circle cx="242" cy="430" r="12" fill="#B7BCC0"/>
+  <circle cx="588" cy="430" r="38" fill="#111315" stroke="#B7BCC0" stroke-width="8"/>
+  <circle cx="588" cy="430" r="12" fill="#B7BCC0"/>
+  <text x="560" y="540" font-family="Arial, Helvetica, sans-serif" font-size="10" letter-spacing="2" fill="#B7BCC0">TOUFIK SAGHIR / STUDIO</text>
 </svg>
